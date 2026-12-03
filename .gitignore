@@ -183,6 +183,8 @@ dist/
 
 # Custom
 .DS_Store
+STATUS.md
+PR.md
 data/
 web/public/exports/
 *.db
