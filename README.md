@@ -35,13 +35,16 @@ The project contains several files and directories, which are the following:
 | `data/history.db` | The history database file. |
 | `data/exports/index.json` | The JSON files listing available years. |
 | `data/exports/<year>.json` | The JSON files containing statistics for each year. |
-| [`src/analyze.py`](https://github.com/gwendalminguy/tool-echoes/blob/main/src/analyze.py) | The module containing functions to create statistics from the history database. |
-| [`src/extract.py`](https://github.com/gwendalminguy/tool-echoes/blob/main/src/extract.py) | The python file containing the script to extract statistics. |
-| [`src/log.py`](https://github.com/gwendalminguy/tool-echoes/blob/main/src/log.py) | The python file containing the script to log an entry in the history database. |
-| [`src/management.py`](https://github.com/gwendalminguy/tool-echoes/blob/main/src/management.py) | The module containing functions to manage the history database. |
-| [`src/serialization.py`](https://github.com/gwendalminguy/tool-echoes/blob/main/src/serialization.py) | The module containing functions to serialize statistics in JSON format. |
-| [`web/`](https://github.com/gwendalminguy/tool-echoes/blob/main/web/) | The React dashboard application for statistics visualization. |
-| [`install.sh`](https://github.com/gwendalminguy/tool-echoes/blob/main/install.sh) | The bash script setting automations to log entries and export statistics. |
+| [`src/analyze.py`](src/analyze.py) | The Python module containing functions to create statistics from the history database. |
+| [`src/extract.py`](src/extract.py) | The Python script to extract statistics. |
+| [`src/log.py`](src/log.py) | The Python script to log entries in the history database. |
+| [`src/management.py`](src/management.py) | The Python module containing functions to manage the history database. |
+| [`src/serialization.py`](src/serialization.py) | The Python module containing functions to serialize statistics in JSON format. |
+| [`web/`](web/) | The React dashboard application for statistics visualization. |
+| [`CHANGELOG.md`](CHANGELOG.md) | The markdown file listing the changes history of the project. |
+| [`install.sh`](install.sh) | The bash script setting automations to log entries and export statistics. |
+| [`LICENSE`](LICENSE) | The text file defining the license of the project. |
+| [`README.md`](README.md) | The markdown file introducting the project. |
 
 ## ⚙️ Installation
 
