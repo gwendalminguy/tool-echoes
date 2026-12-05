@@ -405,6 +405,7 @@ def monthly_total(year):
         FROM listen
         WHERE strftime('%Y', date)='{year}'
         GROUP BY month
+        ORDER BY month
     """)
     items = cursor.fetchall()
 
@@ -495,6 +496,7 @@ def daily_total(year):
         FROM listen
         WHERE strftime('%Y', date)='{year}'
         GROUP BY day
+        ORDER BY day
     """)
     items = cursor.fetchall()
 
