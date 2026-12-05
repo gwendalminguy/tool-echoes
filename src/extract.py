@@ -1,4 +1,4 @@
-#!/usr/bin/python3
+#!/usr/bin/env python3
 """
 extract.py
 Script to extract statistics in JSON format.
