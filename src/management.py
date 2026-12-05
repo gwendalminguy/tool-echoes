@@ -53,35 +53,35 @@ def get_listen():
     Return: dictionary (title, artist, album, year, genre, duration in seconds),
     or None if nothing is playing or Apple Music cannot be reached.
     """
-	applescript = """
-	tell application "Music"
-		if player state is playing then
-			set trackName to get name of current track
-			set artistName to get album artist of current track
-			set albumName to get album of current track
-			set albumYear to get year of current track
-			set trackGenre to get genre of current track
-			set trackDuration to get duration of current track
-			return trackName & "|||" & artistName & "|||" & albumName & "|||" & albumYear & "|||" & trackGenre & "|||" & trackDuration
-		end if
-	end tell
-	"""
+    applescript = """
+    tell application "Music"
+        if player state is playing then
+            set trackName to get name of current track
+            set artistName to get album artist of current track
+            set albumName to get album of current track
+            set albumYear to get year of current track
+            set trackGenre to get genre of current track
+            set trackDuration to get duration of current track
+            return trackName & "|||" & artistName & "|||" & albumName & "|||" & albumYear & "|||" & trackGenre & "|||" & trackDuration
+        end if
+    end tell
+    """
 
-	try:
-		result = subprocess.run(["osascript", "-e", applescript], capture_output=True, text=True)
-	except FileNotFoundError:
-		print("Apple Music Not Responding")
-	else:
-		if result.stdout:
-			items = result.stdout.strip().split("|||")
-			return {"title": items[0],
-        			"artist": items[1],
-        			"album": items[2],
-        			"year": int(items[3]),
-        			"genre": items[4],
-        			"duration": int(items[5].split(",")[0])}
-	
-	return None
+    try:
+        result = subprocess.run(["osascript", "-e", applescript], capture_output=True, text=True)
+    except FileNotFoundError:
+        print("Apple Music Not Responding")
+    else:
+        if result.stdout:
+            items = result.stdout.strip().split("|||")
+            return {"title": items[0],
+                    "artist": items[1],
+                    "album": items[2],
+                    "year": int(items[3]),
+                    "genre": items[4],
+                    "duration": int(items[5].split(",")[0])}
+    
+    return None
 
 
 def check_listen(song):
