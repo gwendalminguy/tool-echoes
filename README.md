@@ -112,7 +112,7 @@ This will open the default web browser and display a dashboard with several stat
 	<summary><b>Manual Statistics Update</b></summary>
 <br>
 
-Although the statistics are updated automatically every four hours, it be achieved manually using the following command:
+Although the statistics are updated automatically every six hours, it be achieved manually using the following command:
 
 ```
 $ ./src/extract.py [-y <year>]
