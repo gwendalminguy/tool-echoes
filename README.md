@@ -133,5 +133,6 @@ At this time, Echoes is restricted to some limitations:
 - only OS supported is macOS
 - only player supported is Apple Music
 - installation script must be launched outside of any container
-- automations seem to be removed after an OS update
+- automations could be automatically  removed after an OS update
 - songs that are less than one minute long might not be logged in the history
+- songs played several times in a row are only logged once
