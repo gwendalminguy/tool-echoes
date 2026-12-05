@@ -64,7 +64,7 @@ def main():
     update_index(year)
     copy_statistics(year)
 
-    # show_statistics(titles, artists, genres, counts, durations, months)
+    # show_statistics(titles, artists, genres, items, counts, durations)
 
 
 if __name__ == "__main__":

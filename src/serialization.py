@@ -179,28 +179,31 @@ def update_index(year):
             json.dump(data, file, ensure_ascii=False, indent=4)
 
 
-def show_statistics(titles, artists, genres, counts, durations, months):
-    print("--------------------------------------------------------------------------------------")
+def show_statistics(titles, artists, genres, items, counts, durations):
+    separator = "-" * 86
+
+    print(separator)
     for item in titles:
         print(f"{item['artist']}: {item['title']}".ljust(75), f"({item['times']})".rjust(10))
-    print("--------------------------------------------------------------------------------------")
+    print(separator)
     for item in artists:
-        length = int(int(item['length']) / 60)
-        print(f"{item['artist']}:".ljust(75), f"{length} minutes".rjust(10))
-    print("--------------------------------------------------------------------------------------")
+        minutes = int(item['length']) // 60
+        print(f"{item['artist']}:".ljust(75), f"{minutes} minutes".rjust(10))
+    print(separator)
     for item in genres:
-        length = int(int(item['length']) / 60)
-        print(f"{item['genre']}:".ljust(75), f"{length} minutes".rjust(10))
-    print("--------------------------------------------------------------------------------------")
+        minutes = int(item['length']) // 60
+        print(f"{item['genre']}:".ljust(75), f"{minutes} minutes".rjust(10))
+    print(separator)
 
-    print(f"{counts["total_unique_titles"]} total unique titles")
-    print(f"{counts["total_unique_artists"]} total unique artists")
-    print(f"{counts["total_unique_genres"]} total unique genres")
+    print(f"{items['total_unique_titles']} total unique titles")
+    print(f"{items['total_unique_artists']} total unique artists")
+    print(f"{items['total_unique_genres']} total unique genres")
+    print(f"{items['total_unique_albums']} total unique albums")
 
-    print(f"{round(int(counts["average_daily_count"]))} average daily count")
-    print(f"{round(int(counts["average_monthly_count"]))} average monthly count")
-    print(f"{counts["total_count"]} total count")
+    print(f"{round(counts['average_daily_count'])} average daily count")
+    print(f"{round(counts['average_monthly_count'])} average monthly count")
+    print(f"{counts['total_count']} total count")
 
-    print(f"{round(int(durations["average_daily_duration"]) / 60)} average daily duration")
-    print(f"{round(int(durations["average_monthly_duration"]) / 60)} average monthly duration")
-    print(f"{int(int(durations["total_duration"]) / 60)} minutes", end="\n\n")
+    print(f"{round(durations['average_daily_duration'] / 60)} average daily minutes")
+    print(f"{round(durations['average_monthly_duration'] / 60)} average monthly minutes")
+    print(f"{round(durations['total_duration'] / 60)} total minutes", end="\n\n")
