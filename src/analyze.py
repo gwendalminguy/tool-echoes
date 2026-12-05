@@ -194,9 +194,12 @@ def total_unique_albums(year):
     connection.row_factory = sqlite3.Row
     cursor = connection.cursor()
     cursor.execute(f"""
-        SELECT COUNT(DISTINCT album, artist)
-        FROM listen
-        WHERE strftime('%Y', date)='{year}'
+        SELECT COUNT(*)
+        FROM (
+            SELECT DISTINCT album, artist
+            FROM listen
+            WHERE strftime('%Y', date)='{year}'
+        )
     """)
     count = cursor.fetchone()[0]
     connection.close()
