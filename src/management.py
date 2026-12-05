@@ -13,7 +13,7 @@ DB_PATH = os.path.dirname(os.path.realpath(__file__)) + "/../data/history.db"
 
 def initialize_history():
     """
-    Initializes a listen table in history database.
+    Creates the listen table in the history database if it does not exist.
     """
     connection = sqlite3.connect(DB_PATH)
     cursor = connection.cursor()
@@ -35,7 +35,7 @@ def initialize_history():
 
 def delete_history():
     """
-    Deletes a listen table from history database.
+    Drops the listen table, erasing the whole listening history.
     """
     connection = sqlite3.connect(DB_PATH)
     cursor = connection.cursor()
@@ -47,6 +47,12 @@ def delete_history():
 
 
 def get_listen():
+    """
+    Gets the track currently playing in Apple Music, using AppleScript.
+
+    Return: dictionary (title, artist, album, year, genre, duration in seconds),
+    or None if nothing is playing or Apple Music cannot be reached.
+    """
 	applescript = """
 	tell application "Music"
 		if player state is playing then
@@ -80,7 +86,9 @@ def get_listen():
 
 def check_listen(song):
     """
-    Checks if song matches last entry in listen table.
+    Checks if a song matches the last entry (title and artist) of the listen table.
+
+    Return: True if it is the same song, False otherwise.
     """
     connection = sqlite3.connect(DB_PATH)
     cursor = connection.cursor()
@@ -102,7 +110,7 @@ def check_listen(song):
 
 def log_listen(title, artist, album, year, genre, duration):
     """
-    Logs an entry in a listen table.
+    Logs an entry in the listen table, dated with the current local time.
     """
     connection = sqlite3.connect(DB_PATH)
     cursor = connection.cursor()

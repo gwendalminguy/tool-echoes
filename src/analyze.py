@@ -15,9 +15,9 @@ DB_PATH = os.path.dirname(os.path.realpath(__file__)) + "/../data/history.db"
 
 def top_titles(year, limit):
     """
-    Computes top titles ordered by occurences.
+    Computes the most listened titles ordered by decreasing occurences.
 
-    Return: dictionary of result
+    Return: dictionary of result, up to `limit` rows (title, artist, times).
     """
     connection = sqlite3.connect(DB_PATH)
     connection.row_factory = sqlite3.Row
@@ -40,9 +40,9 @@ def top_titles(year, limit):
 
 def top_artists(year, limit):
     """
-    Computes top artists ordered by total duration.
+    Computes the most listened artists ordered by decreasing total duration.
 
-    Return: dictionary of result
+    Return: dictionary of result, up to `limit` rows (artist, length).
     """
     connection = sqlite3.connect(DB_PATH)
     connection.row_factory = sqlite3.Row
@@ -65,9 +65,9 @@ def top_artists(year, limit):
 
 def top_genres(year, limit):
     """
-    Computes top genres ordered by total duration.
+    Computes the most listened genres ordered by decreasing total duration.
 
-    Return: dictionary of result
+    Return: dictionary of result, up to `limit` rows (genre, length).
     """
     connection = sqlite3.connect(DB_PATH)
     connection.row_factory = sqlite3.Row
@@ -90,9 +90,9 @@ def top_genres(year, limit):
 
 def top_albums(year, limit):
     """
-    Computes top albums ordered by total duration.
+    Computes the most listened albums ordered by decreasing total duration.
 
-    Return: dictionary of result
+    Return: dictionary of result, up to `limit` rows (album, artist, length).
     """
     connection = sqlite3.connect(DB_PATH)
     connection.row_factory = sqlite3.Row
@@ -117,9 +117,9 @@ def top_albums(year, limit):
 
 def total_unique_titles(year):
     """
-    Computes total unique titles count.
+    Counts the distinct titles listened.
 
-    Return: total count
+    Return: total count of unique titles.
     """
     connection = sqlite3.connect(DB_PATH)
     connection.row_factory = sqlite3.Row
@@ -142,9 +142,9 @@ def total_unique_titles(year):
 
 def total_unique_artists(year):
     """
-    Computes total unique artists count.
+    Counts the distinct artists listened.
 
-    Return: total count
+    Return: total count of unique artists.
     """
     connection = sqlite3.connect(DB_PATH)
     connection.row_factory = sqlite3.Row
@@ -164,9 +164,9 @@ def total_unique_artists(year):
 
 def total_unique_genres(year):
     """
-    Computes total unique genres count.
+    Counts the distinct genres listened.
 
-    Return: total count
+    Return: total count of unique genres.
     """
     connection = sqlite3.connect(DB_PATH)
     connection.row_factory = sqlite3.Row
@@ -186,9 +186,9 @@ def total_unique_genres(year):
 
 def total_unique_albums(year):
     """
-    Computes total unique albums count.
+    Counts the distinct albums listened.
 
-    Return: total count
+    Return: total count of unique albums.
     """
     connection = sqlite3.connect(DB_PATH)
     connection.row_factory = sqlite3.Row
@@ -208,9 +208,9 @@ def total_unique_albums(year):
 
 def average_daily_count(year):
     """
-    Computes average daily count.
+    Computes the average number of listens per day.
 
-    Return: average daily count
+    Return: average daily count.
     """
     connection = sqlite3.connect(DB_PATH)
     connection.row_factory = sqlite3.Row
@@ -234,9 +234,9 @@ def average_daily_count(year):
 
 def average_monthly_count(year):
     """
-    Computes average monthly count.
+    Computes the average number of listens per month.
 
-    Return: average monthly count
+    Return: average monthly count.
     """
     connection = sqlite3.connect(DB_PATH)
     connection.row_factory = sqlite3.Row
@@ -259,9 +259,9 @@ def average_monthly_count(year):
 
 def total_count(year):
     """
-    Computes total count.
+    Computes all the listens of the year.
 
-    Return: total count
+    Return: total count.
     """
     connection = sqlite3.connect(DB_PATH)
     connection.row_factory = sqlite3.Row
@@ -283,9 +283,9 @@ def total_count(year):
 
 def average_daily_duration(year):
     """
-    Computes daily average duration.
+    Computes the average listening duration per day.
 
-    Return: daily average duration in seconds
+    Return: average daily duration in seconds.
     """
     connection = sqlite3.connect(DB_PATH)
     connection.row_factory = sqlite3.Row
@@ -309,9 +309,9 @@ def average_daily_duration(year):
 
 def average_monthly_duration(year):
     """
-    Computes monthly average duration.
+    Computes the average listening duration per month.
 
-    Return: monthly average duration in seconds
+    Return: average monthly duration in seconds.
     """
     connection = sqlite3.connect(DB_PATH)
     connection.row_factory = sqlite3.Row
@@ -335,9 +335,9 @@ def average_monthly_duration(year):
 
 def total_duration(year):
     """
-    Computes total duration.
+    Sums the duration of all the listens of the year.
 
-    Return: total duration in seconds
+    Return: total duration in seconds.
     """
     connection = sqlite3.connect(DB_PATH)
     connection.row_factory = sqlite3.Row
@@ -359,7 +359,7 @@ def total_duration(year):
 
 def monthly_top_artist(year):
     """
-    Computes monthly top artist.
+    Finds the most listened artist (by duration) of each month.
 
     Return: artist, duration and date of monthly top artist.
     """
@@ -392,7 +392,7 @@ def monthly_top_artist(year):
 
 def monthly_total(year):
     """
-    Computes monthly total count and duration.
+    Computes the listen count and total duration of each month.
 
     Return: monthly total count, duration and date.
     """
@@ -417,7 +417,7 @@ def monthly_total(year):
 
 def daily_average(year):
     """
-    Computes daily average count and duration for each month.
+    Computes the average daily count and duration for each month.
 
     Return: daily average count, duration and date.
     """
@@ -449,7 +449,7 @@ def daily_average(year):
 
 def daily_top_artist(year):
     """
-    Computes daily top artist.
+    Finds the most listened artist (by duration) of each day.
 
     Return: artist, duration and date of daily top artist.
     """
@@ -482,7 +482,7 @@ def daily_top_artist(year):
 
 def daily_total(year):
     """
-    Computes daily total count and duration.
+    Computes the listen count and total duration of each day.
 
     Return: daily total count, duration and date.
     """

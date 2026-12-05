@@ -9,6 +9,12 @@ import calendar
 
 
 def export_statistics(titles, artists, genres, albums, items, counts, durations, months, days, year):
+    """
+    Builds the statistics of a year and saves them in data/exports/<year>.json.
+
+    Durations are converted from seconds to minutes. Every day of the year is
+    present in the calendar, with zero values when there is no listen.
+    """
     result = {
         "summary": {
             "items": {
@@ -131,6 +137,10 @@ def export_statistics(titles, artists, genres, albums, items, counts, durations,
 
 
 def copy_statistics(year):
+    """
+    Copies <year>.json and index.json from data/exports/ to web/public/exports/,
+    where the dashboard reads them.
+    """
     base = os.path.dirname(os.path.realpath(__file__))
     src_path = os.path.join(base, "..", "data", "exports")
     dst_path = os.path.join(base, "..", "web", "public", "exports")
@@ -150,6 +160,10 @@ def copy_statistics(year):
 
 
 def update_index(year):
+    """
+    Adds a year to data/exports/index.json (sorted, without duplicate),
+    if the statistics file of that year exists.
+    """
     base = os.path.dirname(os.path.realpath(__file__))
     path = os.path.join(base, "..", "data", "exports")
     os.makedirs(path, exist_ok=True)
@@ -180,6 +194,9 @@ def update_index(year):
 
 
 def show_statistics(titles, artists, genres, items, counts, durations):
+    """
+    Prints statistics in the terminal.
+    """
     separator = "-" * 86
 
     print(separator)
