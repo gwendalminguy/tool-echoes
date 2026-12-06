@@ -54,34 +54,47 @@ def get_listen():
     or None if nothing is playing or Apple Music cannot be reached.
     """
     applescript = """
-    tell application "Music"
-        if player state is playing then
-            set trackName to get name of current track
-            set artistName to get album artist of current track
-            set albumName to get album of current track
-            set albumYear to get year of current track
-            set trackGenre to get genre of current track
-            set trackDuration to get duration of current track
-            return trackName & "|||" & artistName & "|||" & albumName & "|||" & albumYear & "|||" & trackGenre & "|||" & trackDuration
-        end if
-    end tell
+    if application "Music" is running then
+        tell application "Music"
+            if player state is playing then
+                set trackName to get name of current track
+                set artistName to get album artist of current track
+                set albumName to get album of current track
+                set albumYear to get year of current track
+                set trackGenre to get genre of current track
+                set trackDuration to get duration of current track
+                return trackName & "|||" & artistName & "|||" & albumName & "|||" & albumYear & "|||" & trackGenre & "|||" & trackDuration
+            end if
+        end tell
+    end if
     """
 
     try:
-        result = subprocess.run(["osascript", "-e", applescript], capture_output=True, text=True)
-    except FileNotFoundError:
-        print("Apple Music Not Responding")
-    else:
-        if result.stdout:
-            items = result.stdout.strip().split("|||")
-            return {"title": items[0],
-                    "artist": items[1],
-                    "album": items[2],
-                    "year": int(items[3]),
-                    "genre": items[4],
-                    "duration": int(items[5].split(",")[0])}
-    
-    return None
+        result = subprocess.run(
+            ["osascript", "-e", applescript],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+    except (FileNotFoundError, subprocess.TimeoutExpired):
+        return None
+
+    items = result.stdout.strip().split("|||")
+
+    if result.returncode != 0 or len(items) != 6:
+        return None
+
+    try:
+        return {
+            "title": items[0],
+            "artist": items[1],
+            "album": items[2],
+            "year": int(items[3]),
+            "genre": items[4],
+            "duration": int(items[5].split(",")[0]),
+        }
+    except ValueError:
+        return None
 
 
 def check_listen(song):
@@ -95,17 +108,13 @@ def check_listen(song):
     cursor.execute("""
         SELECT title, artist
         FROM listen
-        ORDER BY rowid DESC
+        ORDER BY id DESC
         LIMIT 1
     """)
-    last = cursor.fetchall()
+    last = cursor.fetchone()
     connection.close()
     
-    if last == []:
-        return False
-    elif last[0][0] == song["title"] and last[0][1] == song["artist"]:
-        return True
-    return False
+    return last == (song["title"], song["artist"])
 
 
 def log_listen(title, artist, album, year, genre, duration):
