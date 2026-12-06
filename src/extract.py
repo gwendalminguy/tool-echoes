@@ -1,4 +1,4 @@
-#!/usr/bin/python3
+#!/usr/bin/env python3
 """
 extract.py
 Script to extract statistics in JSON format.
@@ -20,6 +20,10 @@ from management import initialize_history
 
 
 def main():
+    """
+    Extracts the statistics of a year (current one by default, or the one given
+    with -y/--year), exports them as JSON and makes them available to the dashboard.
+    """
     current_year = datetime.now().year
     parser = argparse.ArgumentParser()
     parser.add_argument("-y", "--year", default=current_year, type=int, help="year to process")
@@ -64,7 +68,7 @@ def main():
     update_index(year)
     copy_statistics(year)
 
-    # show_statistics(titles, artists, genres, counts, durations, months)
+    # show_statistics(titles, artists, genres, items, counts, durations)
 
 
 if __name__ == "__main__":

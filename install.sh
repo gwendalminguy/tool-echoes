@@ -1,6 +1,6 @@
 #!/bin/bash
 
-set -e
+set -euo pipefail
 
 # Checking Requirements (npm - python3)
 if ! command -v npm >/dev/null 2>&1; then
@@ -18,7 +18,7 @@ ROOT_DIRECTORY="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WEB_DIRECTORY="$ROOT_DIRECTORY/web"
 LOG=$(realpath "$ROOT_DIRECTORY/src/log.py")
 EXTRACT=$(realpath "$ROOT_DIRECTORY/src/extract.py")
-PYTHON=$(which python3)
+PYTHON=$(command -v python3)
 
 mkdir -p "$ROOT_DIRECTORY/data/exports"
 
@@ -30,9 +30,13 @@ echo "🟡 Installing dependencies..."
 )
 
 # Setting Cron Automations
+TAG="# echoes"
+
 echo "🟡 Setting automations..."
-(crontab -l 2>/dev/null; \
-echo "* * * * * $PYTHON $LOG"; \
-echo "0 */6 * * * $PYTHON $EXTRACT") | crontab -
+{
+  crontab -l 2>/dev/null | grep -vF "$TAG" || true
+  echo "* * * * * $PYTHON $LOG $TAG"
+  echo "0 */6 * * * $PYTHON $EXTRACT $TAG"
+} | crontab -
 
 echo "🟢 Success: installation complete."

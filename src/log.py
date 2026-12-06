@@ -1,4 +1,4 @@
-#!/usr/bin/python3
+#!/usr/bin/env python3
 """
 log.py
 Script to log an entry in the history database.
@@ -8,6 +8,9 @@ from management import initialize_history, delete_history, get_listen, check_lis
 
 
 def main():
+    """
+    Logs the track currently playing, unless it is the same as the last entry.
+    """
     base = os.path.dirname(os.path.realpath(__file__))
     path = os.path.join(base, "..", "data", "exports")
     os.makedirs(path, exist_ok=True)

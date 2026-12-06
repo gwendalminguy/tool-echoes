@@ -9,6 +9,12 @@ import calendar
 
 
 def export_statistics(titles, artists, genres, albums, items, counts, durations, months, days, year):
+    """
+    Builds the statistics of a year and saves them in data/exports/<year>.json.
+
+    Durations are converted from seconds to minutes. Every day of the year is
+    present in the calendar, with zero values when there is no listen.
+    """
     result = {
         "summary": {
             "items": {
@@ -131,6 +137,10 @@ def export_statistics(titles, artists, genres, albums, items, counts, durations,
 
 
 def copy_statistics(year):
+    """
+    Copies <year>.json and index.json from data/exports/ to web/public/exports/,
+    where the dashboard reads them.
+    """
     base = os.path.dirname(os.path.realpath(__file__))
     src_path = os.path.join(base, "..", "data", "exports")
     dst_path = os.path.join(base, "..", "web", "public", "exports")
@@ -150,6 +160,10 @@ def copy_statistics(year):
 
 
 def update_index(year):
+    """
+    Adds a year to data/exports/index.json (sorted, without duplicate),
+    if the statistics file of that year exists.
+    """
     base = os.path.dirname(os.path.realpath(__file__))
     path = os.path.join(base, "..", "data", "exports")
     os.makedirs(path, exist_ok=True)
@@ -179,28 +193,34 @@ def update_index(year):
             json.dump(data, file, ensure_ascii=False, indent=4)
 
 
-def show_statistics(titles, artists, genres, counts, durations, months):
-    print("--------------------------------------------------------------------------------------")
+def show_statistics(titles, artists, genres, items, counts, durations):
+    """
+    Prints statistics in the terminal.
+    """
+    separator = "-" * 86
+
+    print(separator)
     for item in titles:
         print(f"{item['artist']}: {item['title']}".ljust(75), f"({item['times']})".rjust(10))
-    print("--------------------------------------------------------------------------------------")
+    print(separator)
     for item in artists:
-        length = int(int(item['length']) / 60)
-        print(f"{item['artist']}:".ljust(75), f"{length} minutes".rjust(10))
-    print("--------------------------------------------------------------------------------------")
+        minutes = int(item['length']) // 60
+        print(f"{item['artist']}:".ljust(75), f"{minutes} minutes".rjust(10))
+    print(separator)
     for item in genres:
-        length = int(int(item['length']) / 60)
-        print(f"{item['genre']}:".ljust(75), f"{length} minutes".rjust(10))
-    print("--------------------------------------------------------------------------------------")
+        minutes = int(item['length']) // 60
+        print(f"{item['genre']}:".ljust(75), f"{minutes} minutes".rjust(10))
+    print(separator)
 
-    print(f"{counts["total_unique_titles"]} total unique titles")
-    print(f"{counts["total_unique_artists"]} total unique artists")
-    print(f"{counts["total_unique_genres"]} total unique genres")
+    print(f"{items['total_unique_titles']} total unique titles")
+    print(f"{items['total_unique_artists']} total unique artists")
+    print(f"{items['total_unique_genres']} total unique genres")
+    print(f"{items['total_unique_albums']} total unique albums")
 
-    print(f"{round(int(counts["average_daily_count"]))} average daily count")
-    print(f"{round(int(counts["average_monthly_count"]))} average monthly count")
-    print(f"{counts["total_count"]} total count")
+    print(f"{round(counts['average_daily_count'])} average daily count")
+    print(f"{round(counts['average_monthly_count'])} average monthly count")
+    print(f"{counts['total_count']} total count")
 
-    print(f"{round(int(durations["average_daily_duration"]) / 60)} average daily duration")
-    print(f"{round(int(durations["average_monthly_duration"]) / 60)} average monthly duration")
-    print(f"{int(int(durations["total_duration"]) / 60)} minutes", end="\n\n")
+    print(f"{round(durations['average_daily_duration'] / 60)} average daily minutes")
+    print(f"{round(durations['average_monthly_duration'] / 60)} average monthly minutes")
+    print(f"{round(durations['total_duration'] / 60)} total minutes", end="\n\n")
