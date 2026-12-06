@@ -10,7 +10,10 @@ import shutil
 import tempfile
 
 
-def write_file(path, content) -> None:
+def write_file(
+    path: str,
+    content: str
+) -> None:
     """
     Writes text in a file atomically: the file is either the previous version
     or the new one, never a partial write.
@@ -31,7 +34,18 @@ def write_file(path, content) -> None:
         raise
 
 
-def export_statistics(titles, artists, genres, albums, items, counts, durations, months, days, year):
+def export_statistics(
+    titles,
+    artists,
+    genres,
+    albums,
+    items,
+    counts,
+    durations,
+    months,
+    days,
+    year,
+) -> None:
     """
     Builds the statistics of a year and saves them in data/exports/<year>.json.
 
@@ -161,7 +175,7 @@ def export_statistics(titles, artists, genres, albums, items, counts, durations,
     )
 
 
-def copy_statistics(year):
+def copy_statistics(year: int) -> None:
     """
     Copies <year>.json and index.json from data/exports/ to web/public/exports/,
     where the dashboard reads them.
@@ -185,7 +199,7 @@ def copy_statistics(year):
                 write_file(dst_file, file.read())
 
 
-def update_index(year):
+def update_index(year: int) -> None:
     """
     Rebuilds data/exports/index.json from the yearly files in data/exports/.
     """
@@ -203,7 +217,14 @@ def update_index(year):
     )
 
 
-def show_statistics(titles, artists, genres, items, counts, durations):
+def show_statistics(
+    titles,
+    artists,
+    genres,
+    items,
+    counts,
+    durations,
+) -> None:
     """
     Prints statistics in the terminal.
     """
