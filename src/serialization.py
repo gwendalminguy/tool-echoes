@@ -15,8 +15,8 @@ def write_file(
     content: str
 ) -> None:
     """
-    Writes text in a file atomically: the file is either the previous version
-    or the new one, never a partial write.
+    Writes text in a file atomically, so that the file is either the previous version
+    or the new one, never a partial write even if an issue occurs during the writing.
     """
     directory = os.path.dirname(path)
     file_descriptor, temp_path = tempfile.mkstemp(dir=directory, suffix=".tmp")
@@ -50,7 +50,7 @@ def export_statistics(
     Builds the statistics of a year and saves them in data/exports/<year>.json.
 
     Durations are converted from seconds to minutes. Every day of the year is
-    present in the calendar, with zero values when there is no listen.
+    present in the calendar, with no value when there is no listen.
     """
     result = {
         "summary": {
@@ -221,6 +221,7 @@ def show_statistics(
     titles,
     artists,
     genres,
+    albums,
     items,
     counts,
     durations,
@@ -228,19 +229,31 @@ def show_statistics(
     """
     Prints statistics in the terminal.
     """
-    separator = "-" * 86
+    separator = "\n" + "-" * 86 + "\n"
 
     print(separator)
-    for item in titles:
-        print(f"{item['artist']}: {item['title']}".ljust(75), f"({item['times']})".rjust(10))
+
+    for i, item in enumerate(titles):
+        print(f"{i + 1:02d} {item['artist']}: {item['title']}".ljust(75), f"({item['times']})".rjust(10))
+
     print(separator)
-    for item in artists:
+
+    for i, item in enumerate(artists):
         minutes = int(item['length']) // 60
-        print(f"{item['artist']}:".ljust(75), f"{minutes} minutes".rjust(10))
+        print(f"{i + 1:02d} {item['artist']}".ljust(75), f"{minutes} minutes".rjust(10))
+
     print(separator)
-    for item in genres:
+
+    for i, item in enumerate(genres):
         minutes = int(item['length']) // 60
-        print(f"{item['genre']}:".ljust(75), f"{minutes} minutes".rjust(10))
+        print(f"{i + 1:02d} {item['genre']}".ljust(75), f"{minutes} minutes".rjust(10))
+
+    print(separator)
+
+    for i, item in enumerate(albums):
+        minutes = int(item['length']) // 60
+        print(f"{i + 1:02d} {item['artist']}: {item['album']}".ljust(75), f"{minutes} minutes".rjust(10))
+
     print(separator)
 
     print(f"{items['total_unique_titles']} total unique titles")
