@@ -54,17 +54,19 @@ def get_listen():
     or None if nothing is playing or Apple Music cannot be reached.
     """
     applescript = """
-    tell application "Music"
-        if player state is playing then
-            set trackName to get name of current track
-            set artistName to get album artist of current track
-            set albumName to get album of current track
-            set albumYear to get year of current track
-            set trackGenre to get genre of current track
-            set trackDuration to get duration of current track
-            return trackName & "|||" & artistName & "|||" & albumName & "|||" & albumYear & "|||" & trackGenre & "|||" & trackDuration
-        end if
-    end tell
+    if application "Music" is running then
+        tell application "Music"
+            if player state is playing then
+                set trackName to get name of current track
+                set artistName to get album artist of current track
+                set albumName to get album of current track
+                set albumYear to get year of current track
+                set trackGenre to get genre of current track
+                set trackDuration to get duration of current track
+                return trackName & "|||" & artistName & "|||" & albumName & "|||" & albumYear & "|||" & trackGenre & "|||" & trackDuration
+            end if
+        end tell
+    end if
     """
 
     try:
