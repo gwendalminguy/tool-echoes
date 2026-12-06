@@ -2,10 +2,33 @@
 serialization.py
 Module containing functions to serialize statistics from the history database.
 """
-import os
-import json
-import shutil
 import calendar
+import json
+import os
+import re
+import shutil
+import tempfile
+
+
+def write_file(path, content) -> None:
+    """
+    Writes text in a file atomically: the file is either the previous version
+    or the new one, never a partial write.
+    """
+    directory = os.path.dirname(path)
+    file_descriptor, temp_path = tempfile.mkstemp(dir=directory, suffix=".tmp")
+
+    try:
+        with os.fdopen(file_descriptor, "w", encoding="utf-8") as file:
+            file.write(content)
+            file.flush()
+            os.fsync(file.fileno())
+        os.chmod(temp_path, 0o644)
+        os.replace(temp_path, path)
+    except Exception:
+        if os.path.exists(temp_path):
+            os.remove(temp_path)
+        raise
 
 
 def export_statistics(titles, artists, genres, albums, items, counts, durations, months, days, year):
@@ -132,8 +155,10 @@ def export_statistics(titles, artists, genres, albums, items, counts, durations,
     path = os.path.join(base, "..", "data", "exports")
     os.makedirs(path, exist_ok=True)
 
-    with open(f"{path}/{year}.json", "w", encoding="utf-8") as file:
-        json.dump(result, file, ensure_ascii=False, indent=4)
+    write_file(
+        os.path.join(path, f"{year}.json"),
+        json.dumps(result, ensure_ascii=False, indent=4),
+    )
 
 
 def copy_statistics(year):
@@ -156,7 +181,8 @@ def copy_statistics(year):
         dst_file = os.path.join(dst_path, filename)
         
         if os.path.exists(src_file):
-            shutil.copy2(src_file, dst_file)
+            with open(src_file, "r", encoding="utf-8") as file:
+                write_file(dst_file, file.read())
 
 
 def update_index(year):
