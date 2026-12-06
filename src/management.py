@@ -2,22 +2,17 @@
 management.py
 Module containing functions to manage the history database.
 """
-import os
 import subprocess
-import sqlite3
+
+from database import execute, fetch_all
 from datetime import datetime
 
 
-DB_PATH = os.path.dirname(os.path.realpath(__file__)) + "/../data/history.db"
-
-
-def initialize_history():
+def initialize_history() -> None:
     """
     Creates the listen table in the history database if it does not exist.
     """
-    connection = sqlite3.connect(DB_PATH)
-    cursor = connection.cursor()
-    cursor.execute("""
+    execute("""
         CREATE TABLE IF NOT EXISTS listen (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             title TEXT,
@@ -29,24 +24,18 @@ def initialize_history():
             duration INTEGER
         )
     """)
-    connection.commit()
-    connection.close()
 
 
-def delete_history():
+def delete_history() -> None:
     """
     Drops the listen table, erasing the whole listening history.
     """
-    connection = sqlite3.connect(DB_PATH)
-    cursor = connection.cursor()
-    cursor.execute("""
-        DROP TABLE listen
+    execute("""
+        DROP TABLE IF EXISTS listen
     """)
-    connection.commit()
-    connection.close()
 
 
-def get_listen():
+def get_listen() -> dict | None:
     """
     Gets the track currently playing in Apple Music, using AppleScript.
 
@@ -97,35 +86,32 @@ def get_listen():
         return None
 
 
-def check_listen(song):
+def check_listen(song) -> bool:
     """
     Checks if a song matches the last entry (title and artist) of the listen table.
 
     Return: True if it is the same song, False otherwise.
     """
-    connection = sqlite3.connect(DB_PATH)
-    cursor = connection.cursor()
-    cursor.execute("""
+    rows = fetch_all("""
         SELECT title, artist
         FROM listen
         ORDER BY id DESC
         LIMIT 1
     """)
-    last = cursor.fetchone()
-    connection.close()
-    
+
+    if not rows:
+        return False
+
+    last = (rows[0]["title"], rows[0]["artist"])
+
     return last == (song["title"], song["artist"])
 
 
-def log_listen(title, artist, album, year, genre, duration):
+def log_listen(title, artist, album, year, genre, duration) -> None:
     """
     Logs an entry in the listen table, dated with the current local time.
     """
-    connection = sqlite3.connect(DB_PATH)
-    cursor = connection.cursor()
-    cursor.execute("""
+    execute("""
         INSERT INTO listen (title, artist, album, year, genre, duration, date)
         VALUES (?, ?, ?, ?, ?, ?, ?)
-    """, (title, artist, album, year, genre, duration, datetime.now().replace(microsecond=0)))
-    connection.commit()
-    connection.close()
+    """, (title, artist, album, year, genre, duration, datetime.now().isoformat(sep=" ", timespec="seconds")))

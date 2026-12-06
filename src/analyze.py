@@ -2,375 +2,256 @@
 analyze.py
 Module containing functions to analyze the history database.
 """
-import sys
-import os
-import sqlite3
-from datetime import datetime
+from database import fetch_all, fetch_value
 
 
-DB_PATH = os.path.dirname(os.path.realpath(__file__)) + "/../data/history.db"
+# ---------- VERIFIICATION ----------
+
+def check_data(year: int) -> bool:
+    """
+    Checks if the history has at least one listen for the year.
+
+    Return: True if there is, False otherwise.
+    """
+    return bool(fetch_value("""
+        SELECT EXISTS (
+            SELECT 1
+            FROM listen
+            WHERE strftime('%Y', date) = ?
+        )
+    """, (year,)))
 
 
-# ---------- TOP ----------
+# ---------- TOPS ----------
 
-def top_titles(year, limit):
+def top_titles(year: int, limit: int):
     """
     Computes the most listened titles ordered by decreasing occurences.
 
-    Return: dictionary of result, up to `limit` rows (title, artist, times).
+    Return: list of rows, up to `limit` rows (title, artist, times).
     """
-    connection = sqlite3.connect(DB_PATH)
-    connection.row_factory = sqlite3.Row
-    cursor = connection.cursor()
-    cursor.execute(f"""
+    return fetch_all("""
         SELECT title, artist, COUNT(title) AS times
         FROM listen
-        WHERE strftime('%Y', date)='{year}'
+        WHERE strftime('%Y', date) = ?
         GROUP BY artist, title
         ORDER BY times DESC
-        LIMIT '{limit}'
-    """)
-    items = cursor.fetchall()
-    connection.close()
-
-    if len(items) == 0:
-        sys.exit(f"No Data ({year})")
-    return items
+        LIMIT ?
+    """, (year, limit))
 
 
-def top_artists(year, limit):
+def top_artists(year: int, limit: int):
     """
     Computes the most listened artists ordered by decreasing total duration.
 
-    Return: dictionary of result, up to `limit` rows (artist, length).
+    Return: list of rows, up to `limit` rows (artist, length).
     """
-    connection = sqlite3.connect(DB_PATH)
-    connection.row_factory = sqlite3.Row
-    cursor = connection.cursor()
-    cursor.execute(f"""
-        SELECT artist, duration, SUM(duration) AS length
+    return fetch_all("""
+        SELECT artist, SUM(duration) AS length
         FROM listen
-        WHERE strftime('%Y', date)='{year}'
+        WHERE strftime('%Y', date) = ?
         GROUP BY artist
         ORDER BY length DESC
-        LIMIT '{limit}'
-    """)
-    items = cursor.fetchall()
-    connection.close()
-
-    if len(items) == 0:
-        sys.exit(f"No Data ({year})")
-    return items
+        LIMIT ?
+    """, (year, limit))
 
 
-def top_genres(year, limit):
+def top_genres(year: int, limit: int):
     """
     Computes the most listened genres ordered by decreasing total duration.
 
-    Return: dictionary of result, up to `limit` rows (genre, length).
+    Return: list of rows, up to `limit` rows (genre, length).
     """
-    connection = sqlite3.connect(DB_PATH)
-    connection.row_factory = sqlite3.Row
-    cursor = connection.cursor()
-    cursor.execute(f"""
-        SELECT genre, duration, SUM(duration) AS length
+    return fetch_all("""
+        SELECT genre, SUM(duration) AS length
         FROM listen
-        WHERE strftime('%Y', date)='{year}'
+        WHERE strftime('%Y', date) = ?
         GROUP BY genre
         ORDER BY length DESC
-        LIMIT '{limit}'
-    """)
-    items = cursor.fetchall()
-    connection.close()
-
-    if len(items) == 0:
-        sys.exit(f"No Data ({year})")
-    return items
+        LIMIT ?
+    """, (year, limit))
 
 
-def top_albums(year, limit):
+def top_albums(year: int, limit: int):
     """
     Computes the most listened albums ordered by decreasing total duration.
 
-    Return: dictionary of result, up to `limit` rows (album, artist, length).
+    Return: list of rows, up to `limit` rows (album, artist, length).
     """
-    connection = sqlite3.connect(DB_PATH)
-    connection.row_factory = sqlite3.Row
-    cursor = connection.cursor()
-    cursor.execute(f"""
-        SELECT album, artist, duration, SUM(duration) AS length
+    return fetch_all("""
+        SELECT album, artist, SUM(duration) AS length
         FROM listen
-        WHERE strftime('%Y', date)='{year}'
+        WHERE strftime('%Y', date) = ?
         GROUP BY artist, album
         ORDER BY length DESC
-        LIMIT '{limit}'
-    """)
-    items = cursor.fetchall()
-    connection.close()
-
-    if len(items) == 0:
-        sys.exit(f"No Data ({year})")
-    return items
+        LIMIT ?
+    """, (year, limit))
 
 
 # ---------- COUNTS ----------
 
-def total_unique_titles(year):
+def total_unique_titles(year: int):
     """
     Counts the distinct titles listened.
 
     Return: total count of unique titles.
     """
-    connection = sqlite3.connect(DB_PATH)
-    connection.row_factory = sqlite3.Row
-    cursor = connection.cursor()
-    cursor.execute(f"""
+    return fetch_value("""
         SELECT COUNT(title)
         FROM (
             SELECT DISTINCT title, artist
             FROM listen
-            WHERE strftime('%Y', date)='{year}'
+            WHERE strftime('%Y', date) = ?
         )
-    """)
-    count = cursor.fetchone()[0]
-    connection.close()
-
-    if count == 0:
-        sys.exit(f"No Data ({year})")
-    return count
+    """, (year,))
 
 
-def total_unique_artists(year):
+def total_unique_artists(year: int):
     """
     Counts the distinct artists listened.
 
     Return: total count of unique artists.
     """
-    connection = sqlite3.connect(DB_PATH)
-    connection.row_factory = sqlite3.Row
-    cursor = connection.cursor()
-    cursor.execute(f"""
+    return fetch_value("""
         SELECT COUNT(DISTINCT artist)
         FROM listen
-        WHERE strftime('%Y', date)='{year}'
-    """)
-    count = cursor.fetchone()[0]
-    connection.close()
-
-    if count == 0:
-        sys.exit(f"No Data ({year})")
-    return count
+        WHERE strftime('%Y', date) = ?
+    """, (year,))
 
 
-def total_unique_genres(year):
+def total_unique_genres(year: int):
     """
     Counts the distinct genres listened.
 
     Return: total count of unique genres.
     """
-    connection = sqlite3.connect(DB_PATH)
-    connection.row_factory = sqlite3.Row
-    cursor = connection.cursor()
-    cursor.execute(f"""
+    return fetch_value("""
         SELECT COUNT(DISTINCT genre)
         FROM listen
-        WHERE strftime('%Y', date)='{year}'
-    """)
-    count = cursor.fetchone()[0]
-    connection.close()
-
-    if count == 0:
-        sys.exit(f"No Data ({year})")
-    return count
+        WHERE strftime('%Y', date) = ?
+    """, (year,))
 
 
-def total_unique_albums(year):
+def total_unique_albums(year: int):
     """
     Counts the distinct albums listened.
 
     Return: total count of unique albums.
     """
-    connection = sqlite3.connect(DB_PATH)
-    connection.row_factory = sqlite3.Row
-    cursor = connection.cursor()
-    cursor.execute(f"""
+    return fetch_value("""
         SELECT COUNT(*)
         FROM (
             SELECT DISTINCT album, artist
             FROM listen
-            WHERE strftime('%Y', date)='{year}'
+            WHERE strftime('%Y', date) = ?
         )
-    """)
-    count = cursor.fetchone()[0]
-    connection.close()
-
-    if count == 0:
-        sys.exit(f"No Data ({year})")
-    return count
+    """, (year,))
 
 
-def average_daily_count(year):
+def average_daily_count(year: int):
     """
     Computes the average number of listens per day.
 
     Return: average daily count.
     """
-    connection = sqlite3.connect(DB_PATH)
-    connection.row_factory = sqlite3.Row
-    cursor = connection.cursor()
-    cursor.execute(f"""
+    return fetch_value("""
         SELECT AVG(count)
         FROM (
             SELECT COUNT(*) AS count
             FROM listen
-            WHERE strftime('%Y', date)='{year}'
+            WHERE strftime('%Y', date) = ?
             GROUP BY DATE(date)
         )
-    """)
-    count = cursor.fetchone()[0]
-    connection.close()
-
-    if count == 0:
-        sys.exit(f"No Data ({year})")
-    return count
+    """, (year,))
 
 
-def average_monthly_count(year):
+def average_monthly_count(year: int):
     """
     Computes the average number of listens per month.
 
     Return: average monthly count.
     """
-    connection = sqlite3.connect(DB_PATH)
-    connection.row_factory = sqlite3.Row
-    cursor = connection.cursor()
-    cursor.execute(f"""
+    return fetch_value("""
         SELECT AVG(count) FROM (
             SELECT COUNT(*) AS count
             FROM listen
-            WHERE strftime('%Y', date)='{year}'
+            WHERE strftime('%Y', date) = ?
             GROUP BY strftime('%m', date)
         )
-    """)
-    count = cursor.fetchone()[0]
-    connection.close()
-
-    if count == 0:
-        sys.exit(f"No Data ({year})")
-    return count
+    """, (year,))
 
 
-def total_count(year):
+def total_count(year: int):
     """
     Computes all the listens of the year.
 
     Return: total count.
     """
-    connection = sqlite3.connect(DB_PATH)
-    connection.row_factory = sqlite3.Row
-    cursor = connection.cursor()
-    cursor.execute(f"""
+    return fetch_value("""
         SELECT COUNT(*)
         FROM listen
-        WHERE strftime('%Y', date)='{year}'
-    """)
-    count = cursor.fetchone()[0]
-    connection.close()
-
-    if count == 0:
-        sys.exit(f"No Data ({year})")
-    return count
+        WHERE strftime('%Y', date) = ?
+    """, (year,))
 
 
 # ---------- DURATIONS ----------
 
-def average_daily_duration(year):
+def average_daily_duration(year: int):
     """
     Computes the average listening duration per day.
 
     Return: average daily duration in seconds.
     """
-    connection = sqlite3.connect(DB_PATH)
-    connection.row_factory = sqlite3.Row
-    cursor = connection.cursor()
-    cursor.execute(f"""
+    return fetch_value("""
         SELECT AVG(daily_duration)
         FROM (
             SELECT SUM(duration) AS daily_duration
             FROM listen
-            WHERE strftime('%Y', date)='{year}'
+            WHERE strftime('%Y', date) = ?
             GROUP BY DATE(date)
         )
-    """)
-    duration = cursor.fetchone()[0]
-    connection.close()
-
-    if duration == 0:
-        sys.exit(f"No Data ({year})")
-    return duration
+    """, (year,))
 
 
-def average_monthly_duration(year):
+def average_monthly_duration(year: int):
     """
     Computes the average listening duration per month.
 
     Return: average monthly duration in seconds.
     """
-    connection = sqlite3.connect(DB_PATH)
-    connection.row_factory = sqlite3.Row
-    cursor = connection.cursor()
-    cursor.execute(f"""
+    return fetch_value("""
         SELECT AVG(monthly_duration)
         FROM (
             SELECT SUM(duration) AS monthly_duration
             FROM listen
-            WHERE strftime('%Y', date)='{year}'
+            WHERE strftime('%Y', date) = ?
             GROUP BY strftime('%m', date)
         )
-    """)
-    duration = cursor.fetchone()[0]
-    connection.close()
-
-    if duration == 0:
-        sys.exit(f"No Data ({year})")
-    return duration
+    """, (year,))
 
 
-def total_duration(year):
+def total_duration(year: int):
     """
     Sums the duration of all the listens of the year.
 
     Return: total duration in seconds.
     """
-    connection = sqlite3.connect(DB_PATH)
-    connection.row_factory = sqlite3.Row
-    cursor = connection.cursor()
-    cursor.execute(f"""
+    return fetch_value("""
         SELECT SUM(duration)
         FROM listen
-        WHERE strftime('%Y', date)='{year}'
-    """)
-    duration = cursor.fetchone()[0]
-    connection.close()
-
-    if duration == 0:
-        sys.exit(f"No Data ({year})")
-    return duration
+        WHERE strftime('%Y', date) = ?
+    """, (year,))
 
 
 # ---------- MONTHS ----------
 
-def monthly_top_artist(year):
+def monthly_top_artist(year: int):
     """
     Finds the most listened artist (by duration) of each month.
 
     Return: artist, duration and date of monthly top artist.
     """
-    connection = sqlite3.connect(DB_PATH)
-    connection.row_factory = sqlite3.Row
-    cursor = connection.cursor()
-
-    cursor.execute(f"""
+    return fetch_all("""
         SELECT artist, duration, month
         FROM (
             SELECT artist, SUM(duration) AS duration, strftime('%Y-%m', date) AS month, ROW_NUMBER() OVER (
@@ -378,90 +259,57 @@ def monthly_top_artist(year):
                 ORDER BY SUM(duration) DESC
             ) AS rank
             FROM listen
-            WHERE strftime('%Y', date)='{year}'
+            WHERE strftime('%Y', date) = ?
             GROUP BY month, artist
         )
         WHERE rank = 1
         ORDER BY month;
-    """)
-    items = cursor.fetchall()
-
-    connection.close()
-
-    if len(items) == 0:
-        sys.exit(f"No Data ({year})")
-    return items
+    """, (year,))
 
 
-def monthly_total(year):
+def monthly_total(year: int):
     """
     Computes the listen count and total duration of each month.
 
     Return: monthly total count, duration and date.
     """
-    connection = sqlite3.connect(DB_PATH)
-    connection.row_factory = sqlite3.Row
-    cursor = connection.cursor()
-
-    cursor.execute(f"""
+    return fetch_all("""
         SELECT COUNT(*) AS count, SUM(duration) AS duration, strftime('%Y-%m', date) AS month
         FROM listen
-        WHERE strftime('%Y', date)='{year}'
+        WHERE strftime('%Y', date) = ?
         GROUP BY month
         ORDER BY month
-    """)
-    items = cursor.fetchall()
-
-    connection.close()
-
-    if len(items) == 0:
-        sys.exit(f"No Data ({year})")
-    return items
+    """, (year,))
 
 
-def daily_average(year):
+def daily_average(year: int):
     """
     Computes the average daily count and duration for each month.
 
     Return: daily average count, duration and date.
     """
-    connection = sqlite3.connect(DB_PATH)
-    connection.row_factory = sqlite3.Row
-    cursor = connection.cursor()
-
-    cursor.execute(f"""
+    return fetch_all("""
         SELECT AVG(total_count) AS average_daily_count, AVG(total_duration) AS average_daily_duration, strftime('%Y-%m', day) AS month
         FROM (
             SELECT COUNT(*) AS total_count, SUM(duration) AS total_duration, strftime('%Y-%m-%d', date) AS day
             FROM listen
-            WHERE strftime('%Y', date)='{year}'
+            WHERE strftime('%Y', date) = ?
             GROUP BY day
         )
         GROUP BY month
         ORDER BY month;
-    """)
-    items = cursor.fetchall()
-
-    connection.close()
-
-    if len(items) == 0:
-        sys.exit(f"No Data ({year})")
-    return items
+    """, (year,))
 
 
 # ---------- DAYS ----------
 
-def daily_top_artist(year):
+def daily_top_artist(year: int):
     """
     Finds the most listened artist (by duration) of each day.
 
     Return: artist, duration and date of daily top artist.
     """
-    connection = sqlite3.connect(DB_PATH)
-    connection.row_factory = sqlite3.Row
-    cursor = connection.cursor()
-
-    cursor.execute(f"""
+    return fetch_all("""
         SELECT artist, duration, day
         FROM (
             SELECT artist, SUM(duration) AS duration, strftime('%Y-%m-%d', date) AS day, ROW_NUMBER() OVER (
@@ -469,42 +317,24 @@ def daily_top_artist(year):
                 ORDER BY SUM(duration) DESC
             ) AS rank
             FROM listen
-            WHERE strftime('%Y', date)='{year}'
+            WHERE strftime('%Y', date) = ?
             GROUP BY day, artist
         )
         WHERE rank = 1
         ORDER BY day;
-    """)
-    items = cursor.fetchall()
-
-    connection.close()
-
-    if len(items) == 0:
-        sys.exit(f"No Data ({year})")
-    return items
+    """, (year,))
 
 
-def daily_total(year):
+def daily_total(year: int):
     """
     Computes the listen count and total duration of each day.
 
     Return: daily total count, duration and date.
     """
-    connection = sqlite3.connect(DB_PATH)
-    connection.row_factory = sqlite3.Row
-    cursor = connection.cursor()
-
-    cursor.execute(f"""
+    return fetch_all("""
         SELECT COUNT(*) AS count, SUM(duration) AS duration, strftime('%Y-%m-%d', date) AS day
         FROM listen
-        WHERE strftime('%Y', date)='{year}'
+        WHERE strftime('%Y', date) = ?
         GROUP BY day
         ORDER BY day
-    """)
-    items = cursor.fetchall()
-
-    connection.close()
-
-    if len(items) == 0:
-        sys.exit(f"No Data ({year})")
-    return items
+    """, (year,))

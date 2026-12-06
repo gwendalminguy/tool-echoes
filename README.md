@@ -36,6 +36,7 @@ The project contains several files and directories, which are the following:
 | `data/exports/index.json` | The JSON files listing available years. |
 | `data/exports/<year>.json` | The JSON files containing statistics for each year. |
 | [`src/analyze.py`](src/analyze.py) | The Python module containing functions to create statistics from the history database. |
+| [`src/database.py`](src/database.py) | The Python module containing functions to access the history database. |
 | [`src/extract.py`](src/extract.py) | The Python script to extract statistics. |
 | [`src/log.py`](src/log.py) | The Python script to log entries in the history database. |
 | [`src/management.py`](src/management.py) | The Python module containing functions to manage the history database. |
