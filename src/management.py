@@ -108,17 +108,13 @@ def check_listen(song):
     cursor.execute("""
         SELECT title, artist
         FROM listen
-        ORDER BY rowid DESC
+        ORDER BY id DESC
         LIMIT 1
     """)
-    last = cursor.fetchall()
+    last = cursor.fetchone()
     connection.close()
     
-    if last == []:
-        return False
-    elif last[0][0] == song["title"] and last[0][1] == song["artist"]:
-        return True
-    return False
+    return last == (song["title"], song["artist"])
 
 
 def log_listen(title, artist, album, year, genre, duration):
