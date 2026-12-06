@@ -68,20 +68,31 @@ def get_listen():
     """
 
     try:
-        result = subprocess.run(["osascript", "-e", applescript], capture_output=True, text=True)
-    except FileNotFoundError:
-        print("Apple Music Not Responding")
-    else:
-        if result.stdout:
-            items = result.stdout.strip().split("|||")
-            return {"title": items[0],
-                    "artist": items[1],
-                    "album": items[2],
-                    "year": int(items[3]),
-                    "genre": items[4],
-                    "duration": int(items[5].split(",")[0])}
-    
-    return None
+        result = subprocess.run(
+            ["osascript", "-e", applescript],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+    except (FileNotFoundError, subprocess.TimeoutExpired):
+        return None
+
+    items = result.stdout.strip().split("|||")
+
+    if result.returncode != 0 or len(items) != 6:
+        return None
+
+    try:
+        return {
+            "title": items[0],
+            "artist": items[1],
+            "album": items[2],
+            "year": int(items[3]),
+            "genre": items[4],
+            "duration": int(items[5].split(",")[0]),
+        }
+    except ValueError:
+        return None
 
 
 def check_listen(song):
