@@ -34,7 +34,7 @@ def fetch_value(query, params=()):
     """
     Runs a read query returning a single value.
 
-    Return: the value (None if the query computes nothing, e.g. AVG of no row).
+    Return: the value or None.
     """
     with closing(connect()) as connection:
         return connection.execute(query, params).fetchone()[0]

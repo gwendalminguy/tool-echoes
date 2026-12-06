@@ -7,7 +7,7 @@ from database import fetch_all, fetch_value
 
 # ---------- VERIFIICATION ----------
 
-def check_data(year):
+def check_data(year: int) -> bool:
     """
     Checks if the history has at least one listen for the year.
 
@@ -24,7 +24,7 @@ def check_data(year):
 
 # ---------- TOPS ----------
 
-def top_titles(year, limit):
+def top_titles(year: int, limit: int):
     """
     Computes the most listened titles ordered by decreasing occurences.
 
@@ -40,7 +40,7 @@ def top_titles(year, limit):
     """, (year, limit))
 
 
-def top_artists(year, limit):
+def top_artists(year: int, limit: int):
     """
     Computes the most listened artists ordered by decreasing total duration.
 
@@ -56,7 +56,7 @@ def top_artists(year, limit):
     """, (year, limit))
 
 
-def top_genres(year, limit):
+def top_genres(year: int, limit: int):
     """
     Computes the most listened genres ordered by decreasing total duration.
 
@@ -72,7 +72,7 @@ def top_genres(year, limit):
     """, (year, limit))
 
 
-def top_albums(year, limit):
+def top_albums(year: int, limit: int):
     """
     Computes the most listened albums ordered by decreasing total duration.
 
@@ -90,7 +90,7 @@ def top_albums(year, limit):
 
 # ---------- COUNTS ----------
 
-def total_unique_titles(year):
+def total_unique_titles(year: int):
     """
     Counts the distinct titles listened.
 
@@ -106,7 +106,7 @@ def total_unique_titles(year):
     """, (year,))
 
 
-def total_unique_artists(year):
+def total_unique_artists(year: int):
     """
     Counts the distinct artists listened.
 
@@ -119,7 +119,7 @@ def total_unique_artists(year):
     """, (year,))
 
 
-def total_unique_genres(year):
+def total_unique_genres(year: int):
     """
     Counts the distinct genres listened.
 
@@ -132,7 +132,7 @@ def total_unique_genres(year):
     """, (year,))
 
 
-def total_unique_albums(year):
+def total_unique_albums(year: int):
     """
     Counts the distinct albums listened.
 
@@ -148,7 +148,7 @@ def total_unique_albums(year):
     """, (year,))
 
 
-def average_daily_count(year):
+def average_daily_count(year: int):
     """
     Computes the average number of listens per day.
 
@@ -165,7 +165,7 @@ def average_daily_count(year):
     """, (year,))
 
 
-def average_monthly_count(year):
+def average_monthly_count(year: int):
     """
     Computes the average number of listens per month.
 
@@ -181,7 +181,7 @@ def average_monthly_count(year):
     """, (year,))
 
 
-def total_count(year):
+def total_count(year: int):
     """
     Computes all the listens of the year.
 
@@ -196,7 +196,7 @@ def total_count(year):
 
 # ---------- DURATIONS ----------
 
-def average_daily_duration(year):
+def average_daily_duration(year: int):
     """
     Computes the average listening duration per day.
 
@@ -213,7 +213,7 @@ def average_daily_duration(year):
     """, (year,))
 
 
-def average_monthly_duration(year):
+def average_monthly_duration(year: int):
     """
     Computes the average listening duration per month.
 
@@ -230,7 +230,7 @@ def average_monthly_duration(year):
     """, (year,))
 
 
-def total_duration(year):
+def total_duration(year: int):
     """
     Sums the duration of all the listens of the year.
 
@@ -245,7 +245,7 @@ def total_duration(year):
 
 # ---------- MONTHS ----------
 
-def monthly_top_artist(year):
+def monthly_top_artist(year: int):
     """
     Finds the most listened artist (by duration) of each month.
 
@@ -267,7 +267,7 @@ def monthly_top_artist(year):
     """, (year,))
 
 
-def monthly_total(year):
+def monthly_total(year: int):
     """
     Computes the listen count and total duration of each month.
 
@@ -282,7 +282,7 @@ def monthly_total(year):
     """, (year,))
 
 
-def daily_average(year):
+def daily_average(year: int):
     """
     Computes the average daily count and duration for each month.
 
@@ -303,7 +303,7 @@ def daily_average(year):
 
 # ---------- DAYS ----------
 
-def daily_top_artist(year):
+def daily_top_artist(year: int):
     """
     Finds the most listened artist (by duration) of each day.
 
@@ -325,7 +325,7 @@ def daily_top_artist(year):
     """, (year,))
 
 
-def daily_total(year):
+def daily_total(year: int):
     """
     Computes the listen count and total duration of each day.
 
