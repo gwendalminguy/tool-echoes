@@ -2,13 +2,56 @@
 serialization.py
 Module containing functions to serialize statistics from the history database.
 """
-import os
-import json
-import shutil
 import calendar
+import json
+import os
+import re
+import shutil
+import tempfile
 
 
-def export_statistics(titles, artists, genres, albums, items, counts, durations, months, days, year):
+def write_file(
+    path: str,
+    content: str
+) -> None:
+    """
+    Writes text in a file atomically, so that the file is either the previous version
+    or the new one, never a partial write even if an issue occurs during the writing.
+    """
+    directory = os.path.dirname(path)
+    file_descriptor, temp_path = tempfile.mkstemp(dir=directory, suffix=".tmp")
+
+    try:
+        with os.fdopen(file_descriptor, "w", encoding="utf-8") as file:
+            file.write(content)
+            file.flush()
+            os.fsync(file.fileno())
+        os.chmod(temp_path, 0o644)
+        os.replace(temp_path, path)
+    except Exception:
+        if os.path.exists(temp_path):
+            os.remove(temp_path)
+        raise
+
+
+def export_statistics(
+    titles,
+    artists,
+    genres,
+    albums,
+    items,
+    counts,
+    durations,
+    months,
+    days,
+    year,
+) -> None:
+    """
+    Builds the statistics of a year and saves them in data/exports/<year>.json.
+
+    Durations are converted from seconds to minutes. Every day of the year is
+    present in the calendar, with no value when there is no listen.
+    """
     result = {
         "summary": {
             "items": {
@@ -126,11 +169,17 @@ def export_statistics(titles, artists, genres, albums, items, counts, durations,
     path = os.path.join(base, "..", "data", "exports")
     os.makedirs(path, exist_ok=True)
 
-    with open(f"{path}/{year}.json", "w", encoding="utf-8") as file:
-        json.dump(result, file, ensure_ascii=False, indent=4)
+    write_file(
+        os.path.join(path, f"{year}.json"),
+        json.dumps(result, ensure_ascii=False, indent=4),
+    )
 
 
-def copy_statistics(year):
+def copy_statistics(year: int) -> None:
+    """
+    Copies <year>.json and index.json from data/exports/ to web/public/exports/,
+    where the dashboard reads them.
+    """
     base = os.path.dirname(os.path.realpath(__file__))
     src_path = os.path.join(base, "..", "data", "exports")
     dst_path = os.path.join(base, "..", "web", "public", "exports")
@@ -146,61 +195,76 @@ def copy_statistics(year):
         dst_file = os.path.join(dst_path, filename)
         
         if os.path.exists(src_file):
-            shutil.copy2(src_file, dst_file)
+            with open(src_file, "r", encoding="utf-8") as file:
+                write_file(dst_file, file.read())
 
 
-def update_index(year):
+def update_index(year: int) -> None:
+    """
+    Rebuilds data/exports/index.json from the yearly files in data/exports/.
+    """
     base = os.path.dirname(os.path.realpath(__file__))
     path = os.path.join(base, "..", "data", "exports")
-    os.makedirs(path, exist_ok=True)
 
-    index_path = os.path.join(path, "index.json")
-    year_path = os.path.join(path, f"{year}.json")
-    
-    year = int(year)
+    years = sorted(
+        int(name[:4]) for name in os.listdir(path)
+        if re.fullmatch(r"\d{4}\.json", name)
+    )
 
-    data = {
-        "years": []
-    }
-
-    if os.path.exists(year_path):
-        if os.path.exists(index_path):
-            with open(index_path, "r", encoding="utf-8") as file:
-                try:
-                    data = json.load(file)
-                except json.JSONDecodeError:
-                    pass
-
-        if year not in data.get("years", []):
-            data["years"].append(year)
-            data["years"].sort()
-
-        with open(index_path, "w", encoding="utf-8") as file:
-            json.dump(data, file, ensure_ascii=False, indent=4)
+    write_file(
+        os.path.join(path, "index.json"),
+        json.dumps({"years": years}, ensure_ascii=False, indent=4),
+    )
 
 
-def show_statistics(titles, artists, genres, counts, durations, months):
-    print("--------------------------------------------------------------------------------------")
-    for item in titles:
-        print(f"{item['artist']}: {item['title']}".ljust(75), f"({item['times']})".rjust(10))
-    print("--------------------------------------------------------------------------------------")
-    for item in artists:
-        length = int(int(item['length']) / 60)
-        print(f"{item['artist']}:".ljust(75), f"{length} minutes".rjust(10))
-    print("--------------------------------------------------------------------------------------")
-    for item in genres:
-        length = int(int(item['length']) / 60)
-        print(f"{item['genre']}:".ljust(75), f"{length} minutes".rjust(10))
-    print("--------------------------------------------------------------------------------------")
+def show_statistics(
+    titles,
+    artists,
+    genres,
+    albums,
+    items,
+    counts,
+    durations,
+) -> None:
+    """
+    Prints statistics in the terminal.
+    """
+    separator = "\n" + "-" * 86 + "\n"
 
-    print(f"{counts["total_unique_titles"]} total unique titles")
-    print(f"{counts["total_unique_artists"]} total unique artists")
-    print(f"{counts["total_unique_genres"]} total unique genres")
+    print(separator)
 
-    print(f"{round(int(counts["average_daily_count"]))} average daily count")
-    print(f"{round(int(counts["average_monthly_count"]))} average monthly count")
-    print(f"{counts["total_count"]} total count")
+    for i, item in enumerate(titles):
+        print(f"{i + 1:02d} {item['artist']}: {item['title']}".ljust(75), f"({item['times']})".rjust(10))
 
-    print(f"{round(int(durations["average_daily_duration"]) / 60)} average daily duration")
-    print(f"{round(int(durations["average_monthly_duration"]) / 60)} average monthly duration")
-    print(f"{int(int(durations["total_duration"]) / 60)} minutes", end="\n\n")
+    print(separator)
+
+    for i, item in enumerate(artists):
+        minutes = int(item['length']) // 60
+        print(f"{i + 1:02d} {item['artist']}".ljust(75), f"{minutes} minutes".rjust(10))
+
+    print(separator)
+
+    for i, item in enumerate(genres):
+        minutes = int(item['length']) // 60
+        print(f"{i + 1:02d} {item['genre']}".ljust(75), f"{minutes} minutes".rjust(10))
+
+    print(separator)
+
+    for i, item in enumerate(albums):
+        minutes = int(item['length']) // 60
+        print(f"{i + 1:02d} {item['artist']}: {item['album']}".ljust(75), f"{minutes} minutes".rjust(10))
+
+    print(separator)
+
+    print(f"{items['total_unique_titles']} total unique titles")
+    print(f"{items['total_unique_artists']} total unique artists")
+    print(f"{items['total_unique_genres']} total unique genres")
+    print(f"{items['total_unique_albums']} total unique albums")
+
+    print(f"{round(counts['average_daily_count'])} average daily count")
+    print(f"{round(counts['average_monthly_count'])} average monthly count")
+    print(f"{counts['total_count']} total count")
+
+    print(f"{round(durations['average_daily_duration'] / 60)} average daily minutes")
+    print(f"{round(durations['average_monthly_duration'] / 60)} average monthly minutes")
+    print(f"{round(durations['total_duration'] / 60)} total minutes", end="\n\n")

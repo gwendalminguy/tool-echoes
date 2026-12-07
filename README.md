@@ -2,31 +2,39 @@
 
 Echoes is a simple tool logging a history of music listened locally, and generating nicely designed statistics about artists, songs and genres for each year with a dashboard visualization.
 
-## 📋 Description
+## Description
 
-Echoes logs an entry in a history database for every song listened locally through a player. Statistics are regularly exported for the current year, including a top five of titles, artists and genres, among others. Those statistics are saved in JSON format in the `data/exports/` directory (automatically created if not existing), are then used to generate a nice dashboard visualization. The aim of this project is to have the opportunity to get statistics about some listening activity from local files using a player, without a streaming service.
+Echoes logs an entry in a history database for every song listened locally through a player. Statistics are regularly exported for the current year, including top twenty-five lists of titles, artists and genres, among others. Those statistics are saved in JSON format in the `data/exports/` directory (automatically created if not existing), are then used to generate a nice dashboard visualization. The aim of this project is to have the opportunity to get statistics about some listening activity from local files using a player, without a streaming service.
 
-### Statistics:
+## Status
+
+**v0.1.1** - Quality & Reliability Improvement \
+Includes a centralized database access, an atomic export of statistics and a more reliable installation.
+
+## Features
+
+Echoes currently provides the following features:
+
+- **Local History**: every song played in Apple Music is logged in a local SQLite database, without the need of any streaming service
+- **Yearly Statistics**: computed for each year, from the history of any previous year
+- **JSON Export**: statistics are saved as JSON files and refreshed regularly every day to stay up to date
+- **Dashboard**: a React application to browse the statistics with navigation between years, top lists and a chart of the listening over months and days
+- **Automation**: logging and export run automatically on a schedule once installed
+
+## Statistics
 
 Available statistics saved in the JSON file for each year include the following:
 
-- Top 25 Titles
-- Top 25 Artists
-- Top 25 Genres
-- Top 25 Albums
-- Total Unique Titles Count
-- Total Unique Artists Count
-- Total Unique Genres Count
-- Total Unique Albums Count
-- Average Daily Count & Duration
-- Average Monthly Count & Duration
-- Total Count & Duration
-- Monthly Top Artist
-- Monthly Total Count & Duration
-- Daily Top Artist
-- Daily Total Count & Duration
+| Category | Statistics |
+| :------- | :--------- |
+| **Top 25** | Titles, artists, albums and genres. |
+| **Unique Counts** | Titles, artists, albums and genres. |
+| **Summary** | Total, average daily and average monthly count and duration. |
+| **Calendar** | Top artist, total count and total duration for each month and each day. |
 
-## 📂 Project Structure
+Titles are ranked by number of listens, the others by total listening duration. Daily and monthly averages are computed over days and months with at least one listen.
+
+## Project Structure
 
 The project contains several files and directories, which are the following:
 
@@ -36,6 +44,7 @@ The project contains several files and directories, which are the following:
 | `data/exports/index.json` | The JSON files listing available years. |
 | `data/exports/<year>.json` | The JSON files containing statistics for each year. |
 | [`src/analyze.py`](src/analyze.py) | The Python module containing functions to create statistics from the history database. |
+| [`src/database.py`](src/database.py) | The Python module containing functions to access the history database. |
 | [`src/extract.py`](src/extract.py) | The Python script to extract statistics. |
 | [`src/log.py`](src/log.py) | The Python script to log entries in the history database. |
 | [`src/management.py`](src/management.py) | The Python module containing functions to manage the history database. |
@@ -46,7 +55,7 @@ The project contains several files and directories, which are the following:
 | [`LICENSE`](LICENSE) | The text file defining the license of the project. |
 | [`README.md`](README.md) | The markdown file introducting the project. |
 
-## ⚙️ Installation
+## Installation
 
 In order to install Echoes, the two steps of this guide must be followed:
 
@@ -94,7 +103,7 @@ $ mkdir -p data/exports
 ```
 </details>
 
-## 🖥️ Usage
+## Usage
 
 In order to visualize the statistics, the following commands must be executed at the root of the Echoes directory:
 
@@ -121,12 +130,12 @@ Although the statistics are updated automatically every six hours, it be achieve
 $ ./src/extract.py [-y <year>]
 ```
 
-### Year:
+### Year
 
 If desired, the script can be launched to extract statistics for any previous year (as long as the history database contains matching entries). The desired year can then be chosen by calling it as a command-line argument with **-y** or **--year**, followed by the year itself.
 </details>
 
-## 🚫 Limitations
+## Limitations
 
 At this time, Echoes is restricted to some limitations:
 

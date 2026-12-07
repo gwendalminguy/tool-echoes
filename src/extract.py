@@ -1,25 +1,44 @@
-#!/usr/bin/python3
+#!/usr/bin/env python3
 """
 extract.py
 Script to extract statistics in JSON format.
 """
-import os
-import json
 import argparse
+import sys
+
+from analyze import (
+    check_data,
+    top_titles,
+    top_artists,
+    top_genres,
+    top_albums,
+    total_unique_titles,
+    total_unique_artists,
+    total_unique_genres,
+    total_unique_albums,
+    average_daily_count,
+    average_monthly_count,
+    total_count,
+    average_daily_duration,
+    average_monthly_duration,
+    total_duration,
+    monthly_top_artist,
+    monthly_total,
+    daily_average,
+    daily_top_artist,
+    daily_total,
+)
+
 from datetime import datetime
-
-from analyze import top_titles, top_artists, top_genres, top_albums
-from analyze import total_unique_titles, total_unique_artists, total_unique_genres, total_unique_albums
-from analyze import average_daily_count, average_monthly_count, total_count
-from analyze import average_daily_duration, average_monthly_duration, total_duration
-from analyze import monthly_top_artist, monthly_total, daily_average
-from analyze import daily_top_artist, daily_total
-
-from serialization import export_statistics, copy_statistics, update_index, show_statistics
 from management import initialize_history
+from serialization import export_statistics, copy_statistics, update_index, show_statistics
 
 
 def main():
+    """
+    Extracts the statistics of a year (current one by default, or the one given
+    with -y/--year), exports them as JSON and makes them available to the dashboard.
+    """
     current_year = datetime.now().year
     parser = argparse.ArgumentParser()
     parser.add_argument("-y", "--year", default=current_year, type=int, help="year to process")
@@ -27,6 +46,9 @@ def main():
     year = (str('{:04}'.format(args.year))).lower()
 
     initialize_history()
+
+    if not check_data(year):
+        sys.exit(f"No Data ({year})")
 
     limit = 25
 
@@ -64,7 +86,7 @@ def main():
     update_index(year)
     copy_statistics(year)
 
-    # show_statistics(titles, artists, genres, counts, durations, months)
+    # show_statistics(titles, artists, genres, albums, items, counts, durations)
 
 
 if __name__ == "__main__":
