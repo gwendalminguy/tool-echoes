@@ -43,6 +43,8 @@ The project contains several files and directories, which are the following:
 | `data/history.db` | The history database file. |
 | `data/exports/index.json` | The JSON files listing available years. |
 | `data/exports/<year>.json` | The JSON files containing statistics for each year. |
+| [`scripts/install.sh`](scripts/install.sh) | The bash script setting automations to log entries and export statistics. |
+| [`scripts/run_tests.sh`](scripts/run_tests.sh) | The bash script running the test suite. |
 | [`src/analyze.py`](src/analyze.py) | The Python module containing functions to create statistics from the history database. |
 | [`src/database.py`](src/database.py) | The Python module containing functions to access the history database. |
 | [`src/extract.py`](src/extract.py) | The Python script to extract statistics. |
@@ -51,7 +53,6 @@ The project contains several files and directories, which are the following:
 | [`src/serialization.py`](src/serialization.py) | The Python module containing functions to serialize statistics in JSON format. |
 | [`web/`](web/) | The React dashboard application for statistics visualization. |
 | [`CHANGELOG.md`](CHANGELOG.md) | The markdown file listing the changes history of the project. |
-| [`install.sh`](install.sh) | The bash script setting automations to log entries and export statistics. |
 | [`LICENSE`](LICENSE) | The text file defining the license of the project. |
 | [`README.md`](README.md) | The markdown file introducting the project. |
 
@@ -73,8 +74,8 @@ To let Echoes log an entry for each song listened in the history database, and e
 
 ```
 $ cd tool-echoes/
-$ chmod u+x install.sh
-$ ./install.sh
+$ chmod u+x scripts/install.sh
+$ ./scripts/install.sh
 ```
 
 This will allow the execution on a regular schedule of `log.py` and `extract.py` scripts, and install dependencies. The statistics for the current year will regularly be exported as a JSON file in the `data/exports/` directory. The user might be prompted by the system to authorize the automations, to allow scripts execution.
