@@ -14,7 +14,7 @@ if ! command -v python3 >/dev/null 2>&1; then
 fi
 
 # Setting Paths
-ROOT_DIRECTORY="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIRECTORY="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 WEB_DIRECTORY="$ROOT_DIRECTORY/web"
 LOG=$(realpath "$ROOT_DIRECTORY/src/log.py")
 EXTRACT=$(realpath "$ROOT_DIRECTORY/src/extract.py")

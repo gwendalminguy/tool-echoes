@@ -2,6 +2,6 @@
 
 set -euo pipefail
 
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
 PYTHONPATH=src python3 -m unittest discover -s tests -v "$@"
