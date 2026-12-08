@@ -35,8 +35,8 @@ TAG="# echoes"
 echo "🟡 Setting automations..."
 {
   crontab -l 2>/dev/null | grep -vF "$TAG" || true
-  echo "* * * * * $PYTHON $LOG $TAG"
-  echo "0 */6 * * * $PYTHON $EXTRACT $TAG"
+  echo "* * * * * \"$PYTHON\" \"$LOG\" $TAG"
+  echo "0 */6 * * * \"$PYTHON\" \"$EXTRACT\" $TAG"
 } | crontab -
 
 echo "🟢 Success: installation complete."
