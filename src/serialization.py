@@ -61,14 +61,14 @@ def export_statistics(
                 "total_unique_albums": items["total_unique_albums"],
             },
             "counts": {
-                "average_daily_count": round(int(counts["average_daily_count"])),
-                "average_monthly_count": round(int(counts["average_monthly_count"])),
+                "average_daily_count": round(counts["average_daily_count"]),
+                "average_monthly_count": round(counts["average_monthly_count"]),
                 "total_count": counts["total_count"],
             },
             "durations": {
-                "average_daily_duration": round(int(durations["average_daily_duration"]) / 60),
-                "average_monthly_duration": round(int(durations["average_monthly_duration"]) / 60),
-                "total_duration": round(int(durations["total_duration"]) / 60),
+                "average_daily_duration": round(durations["average_daily_duration"] / 60),
+                "average_monthly_duration": round(durations["average_monthly_duration"] / 60),
+                "total_duration": round(durations["total_duration"] / 60),
             },
         },
 
@@ -95,20 +95,20 @@ def export_statistics(
     for item in artists:
         result["top"]["artists"].append({
             "artist": item["artist"],
-            "duration": int(int(item["length"]) / 60),
+            "duration": round(item["length"] / 60),
         })
 
     for item in genres:
         result["top"]["genres"].append({
             "genre": item["genre"],
-            "duration": int(int(item["length"]) / 60),
+            "duration": round(item["length"] / 60),
         })
 
     for item in albums:
         result["top"]["albums"].append({
             "album": item["album"],
             "artist": item["artist"],
-            "duration": int(int(item["length"]) / 60),
+            "duration": round(item["length"] / 60),
         })
 
     # CALENDAR
@@ -145,11 +145,11 @@ def export_statistics(
 
         result["calendar"]["months"][month_key]["summary"] = {
             "top_artist": months["monthly_top_artist"][i]["artist"],
-            "duration": round(int(months["monthly_top_artist"][i]["duration"]) / 60),
-            "total_count": int(months["monthly_total"][i]["count"]),
-            "total_duration": round(int(months["monthly_total"][i]["duration"]) / 60),
-            "average_daily_count": int(months["daily_average"][i]["average_daily_count"]),
-            "average_daily_duration": round(int(months["daily_average"][i]["average_daily_duration"]) / 60),
+            "duration": round(months["monthly_top_artist"][i]["duration"] / 60),
+            "total_count": months["monthly_total"][i]["count"],
+            "total_duration": round(months["monthly_total"][i]["duration"] / 60),
+            "average_daily_count": round(months["daily_average"][i]["average_daily_count"]),
+            "average_daily_duration": round(months["daily_average"][i]["average_daily_duration"] / 60),
         }
 
     # DAYS
@@ -160,9 +160,9 @@ def export_statistics(
 
         result["calendar"]["months"][month_key]["days"][day_key] = {
             "top_artist": days["daily_top_artist"][i]["artist"],
-            "duration": round(int(days["daily_top_artist"][i]["duration"]) / 60),
-            "total_count": int(days["daily_total"][i]["count"]),
-            "total_duration": round(int(days["daily_total"][i]["duration"]) / 60),
+            "duration": round(days["daily_top_artist"][i]["duration"] / 60),
+            "total_count": days["daily_total"][i]["count"],
+            "total_duration": round(days["daily_total"][i]["duration"] / 60),
         }
 
     base = os.path.dirname(os.path.realpath(__file__))
