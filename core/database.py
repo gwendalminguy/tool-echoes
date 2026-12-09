@@ -5,12 +5,14 @@ Module containing functions to access the history database.
 import os
 import sqlite3
 
+from collections.abc import Sequence
 from contextlib import closing
+from typing import Any
 
 DB_PATH = os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "data", "history.db")
 
 
-def connect():
+def connect() -> sqlite3.Connection:
     """
     Opens a connection to the history database.
     """
@@ -20,7 +22,7 @@ def connect():
     return connection
 
 
-def fetch_all(query, params=()):
+def fetch_all(query: str, params: Sequence[Any] = ()) -> list[sqlite3.Row]:
     """
     Runs a read query.
 
@@ -30,7 +32,7 @@ def fetch_all(query, params=()):
         return connection.execute(query, params).fetchall()
 
 
-def fetch_value(query, params=()):
+def fetch_value(query: str, params: Sequence[Any] = ()) -> Any:
     """
     Runs a read query returning a single value.
 
@@ -40,7 +42,7 @@ def fetch_value(query, params=()):
         return connection.execute(query, params).fetchone()[0]
 
 
-def execute(query, params=()):
+def execute(query: str, params: Sequence[Any] = ()) -> None:
     """
     Runs a write query and commits it.
     """
