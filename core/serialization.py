@@ -175,7 +175,7 @@ def export_statistics(
     )
 
 
-def copy_statistics(year: int) -> None:
+def copy_statistics(year: str) -> None:
     """
     Copies <year>.json and index.json from data/exports/ to web/public/exports/,
     where the dashboard reads them.
@@ -199,7 +199,7 @@ def copy_statistics(year: int) -> None:
                 write_file(dst_file, file.read())
 
 
-def update_index(year: int) -> None:
+def update_index() -> None:
     """
     Rebuilds data/exports/index.json from the yearly files in data/exports/.
     """

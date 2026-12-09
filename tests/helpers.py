@@ -80,7 +80,7 @@ class TemporaryProjectTestCase(TestCase):
         self.addCleanup(directory.cleanup)
 
         # Fake Project
-        source = os.path.join(directory.name, "src")
+        source = os.path.join(directory.name, "core")
         self.exports = os.path.join(directory.name, "data", "exports")
 
         os.makedirs(source)

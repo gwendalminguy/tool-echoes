@@ -82,8 +82,20 @@ def main():
         "daily_total": daily_total(year)
     }
 
-    export_statistics(titles, artists, genres, albums, items, counts, durations, months, days, year)
-    update_index(year)
+    export_statistics(
+        titles=titles,
+        artists=artists,
+        genres=genres,
+        albums=albums,
+        items=items,
+        counts=counts,
+        durations=durations,
+        months=months,
+        days=days,
+        year=year,
+    )
+
+    update_index()
     copy_statistics(year)
 
     # show_statistics(titles, artists, genres, albums, items, counts, durations)
