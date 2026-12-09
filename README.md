@@ -40,17 +40,17 @@ The project contains several files and directories, which are the following:
 
 | Files | Description |
 | :---- | :---------- |
-| `data/history.db` | The history database file. |
-| `data/exports/index.json` | The JSON files listing available years. |
-| `data/exports/<year>.json` | The JSON files containing statistics for each year. |
-| [`scripts/install.sh`](scripts/install.sh) | The bash script setting automations to log entries and export statistics. |
-| [`scripts/run_tests.sh`](scripts/run_tests.sh) | The bash script running the test suite. |
 | [`core/analyze.py`](core/analyze.py) | The Python module containing functions to create statistics from the history database. |
 | [`core/database.py`](core/database.py) | The Python module containing functions to access the history database. |
 | [`core/extract.py`](core/extract.py) | The Python script to extract statistics. |
 | [`core/log.py`](core/log.py) | The Python script to log entries in the history database. |
 | [`core/management.py`](core/management.py) | The Python module containing functions to manage the history database. |
 | [`core/serialization.py`](core/serialization.py) | The Python module containing functions to serialize statistics in JSON format. |
+| `data/history.db` | The history database file. |
+| `data/exports/index.json` | The JSON files listing available years. |
+| `data/exports/<year>.json` | The JSON files containing statistics for each year. |
+| [`scripts/install.sh`](scripts/install.sh) | The bash script setting automations to log entries and export statistics. |
+| [`scripts/run_tests.sh`](scripts/run_tests.sh) | The bash script running the test suite. |
 | [`web/`](web/) | The React dashboard application for statistics visualization. |
 | [`CHANGELOG.md`](CHANGELOG.md) | The markdown file listing the changes history of the project. |
 | [`LICENSE`](LICENSE) | The text file defining the license of the project. |
