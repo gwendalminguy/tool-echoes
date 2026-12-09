@@ -72,7 +72,7 @@ class TestUpdateIndex(TemporaryProjectTestCase):
     def test_ignore_other_files(self):
         self.create("2026.json", "notes.json", "backup-2024.json", "2025.json.tmp", "2023.txt")
 
-        serialization.update_index(2026)
+        serialization.update_index()
 
         self.assertEqual(self.read_years(), [2026])
 
@@ -82,24 +82,24 @@ class TestUpdateIndex(TemporaryProjectTestCase):
 
         # Forced Order
         with patch("serialization.os.listdir", return_value=names):
-            serialization.update_index(2026)
+            serialization.update_index()
 
         self.assertEqual(self.read_years(), [2024, 2025, 2026])
 
 
     def test_rebuild_existing_index(self):
         self.create("2025.json")
-        serialization.update_index(2025)
+        serialization.update_index()
 
         os.remove(os.path.join(self.exports, "2025.json"))
         self.create("2026.json")
-        serialization.update_index(2026)
+        serialization.update_index()
 
         self.assertEqual(self.read_years(), [2026])
 
 
     def test_no_export(self):
-        serialization.update_index(2026)
+        serialization.update_index()
 
         self.assertEqual(self.read_years(), [])
 
