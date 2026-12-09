@@ -6,6 +6,15 @@ import subprocess
 
 from database import execute, fetch_all
 from datetime import datetime
+from typing import TypedDict
+
+class Song(TypedDict):
+    title: str
+    artist: str
+    album: str
+    year: int
+    genre: str
+    duration: int
 
 
 def initialize_history() -> None:
@@ -35,7 +44,7 @@ def delete_history() -> None:
     """)
 
 
-def get_listen() -> dict | None:
+def get_listen() -> Song | None:
     """
     Gets the track currently playing in Apple Music, using AppleScript.
 
@@ -86,7 +95,7 @@ def get_listen() -> dict | None:
         return None
 
 
-def check_listen(song) -> bool:
+def check_listen(song: Song) -> bool:
     """
     Checks if a song matches the last entry (title and artist) of the listen table.
 
@@ -107,7 +116,14 @@ def check_listen(song) -> bool:
     return last == (song["title"], song["artist"])
 
 
-def log_listen(title, artist, album, year, genre, duration) -> None:
+def log_listen(
+    title: str,
+    artist: str,
+    album: str,
+    year: int,
+    genre: str,
+    duration: int,
+) -> None:
     """
     Logs an entry in the listen table, dated with the current local time.
     """

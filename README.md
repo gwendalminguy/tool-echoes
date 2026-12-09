@@ -8,8 +8,8 @@ Echoes logs an entry in a history database for every song listened locally throu
 
 ## Status
 
-**v0.1.1** - Quality & Reliability Improvement \
-Includes a centralized database access, an atomic export of statistics and a more reliable installation.
+**v0.1.2** - Test Coverage & Organization Improvement \
+Includes a test suite covering Python modules and scripts, and a clearer organization.
 
 ## Features
 
@@ -40,20 +40,38 @@ The project contains several files and directories, which are the following:
 
 | Files | Description |
 | :---- | :---------- |
+| [`core/analyze.py`](core/analyze.py) | The Python module containing functions to create statistics from the history database. |
+| [`core/database.py`](core/database.py) | The Python module containing functions to access the history database. |
+| [`core/extract.py`](core/extract.py) | The Python script to extract statistics. |
+| [`core/log.py`](core/log.py) | The Python script to log entries in the history database. |
+| [`core/management.py`](core/management.py) | The Python module containing functions to manage the history database. |
+| [`core/serialization.py`](core/serialization.py) | The Python module containing functions to serialize statistics in JSON format. |
 | `data/history.db` | The history database file. |
 | `data/exports/index.json` | The JSON files listing available years. |
 | `data/exports/<year>.json` | The JSON files containing statistics for each year. |
-| [`src/analyze.py`](src/analyze.py) | The Python module containing functions to create statistics from the history database. |
-| [`src/database.py`](src/database.py) | The Python module containing functions to access the history database. |
-| [`src/extract.py`](src/extract.py) | The Python script to extract statistics. |
-| [`src/log.py`](src/log.py) | The Python script to log entries in the history database. |
-| [`src/management.py`](src/management.py) | The Python module containing functions to manage the history database. |
-| [`src/serialization.py`](src/serialization.py) | The Python module containing functions to serialize statistics in JSON format. |
+| [`scripts/install.sh`](scripts/install.sh) | The bash script setting automations to log entries and export statistics. |
+| [`scripts/run_tests.sh`](scripts/run_tests.sh) | The bash script running the test suite. |
+| [`tests/`](tests/) | The test suite directory. |
 | [`web/`](web/) | The React dashboard application for statistics visualization. |
 | [`CHANGELOG.md`](CHANGELOG.md) | The markdown file listing the changes history of the project. |
-| [`install.sh`](install.sh) | The bash script setting automations to log entries and export statistics. |
 | [`LICENSE`](LICENSE) | The text file defining the license of the project. |
 | [`README.md`](README.md) | The markdown file introducting the project. |
+
+## Prerequisites
+
+Before installing Echoes, the following requirements must be met:
+
+- **macOS** with the **Apple Music** application
+- **Python 3.10** or later
+- **Node.js** **20.19+**, **22.13+** or **24+**
+
+The installed versions can be checked with:
+
+```
+$ python3 --version
+$ node --version
+$ npm --version
+```
 
 ## Installation
 
@@ -73,8 +91,8 @@ To let Echoes log an entry for each song listened in the history database, and e
 
 ```
 $ cd tool-echoes/
-$ chmod u+x install.sh
-$ ./install.sh
+$ chmod u+x scripts/install.sh
+$ ./scripts/install.sh
 ```
 
 This will allow the execution on a regular schedule of `log.py` and `extract.py` scripts, and install dependencies. The statistics for the current year will regularly be exported as a JSON file in the `data/exports/` directory. The user might be prompted by the system to authorize the automations, to allow scripts execution.
@@ -89,11 +107,11 @@ If desired, this installation can also be achieved manually, using the `Crontab`
 $ crontab -e
 ```
 
-This will invoke a text editor, in which the following lines must be written (paths must be changed to match the locations of python3, of `src/log.py` and of `src/extract.py` files):
+This will invoke a text editor, in which the following lines must be written (paths must be changed to match the locations of python3, of `core/log.py` and of `core/extract.py` files):
 
 ```
-* * * * * <path/to/python3> <path/to/tool-echoes/src/log.py>
-0 */6 * * * <path/to/python3> <path/to/tool-echoes/src/extract.py>
+* * * * * <path/to/python3> <path/to/tool-echoes/core/log.py>
+0 */6 * * * <path/to/python3> <path/to/tool-echoes/core/extract.py>
 ```
 
 One other command needs to be run, in order to let Echoes work. It will create the `data/exports/` directory:
@@ -127,7 +145,7 @@ This will open the default web browser and display a dashboard with several stat
 Although the statistics are updated automatically every six hours, it be achieved manually using the following command:
 
 ```
-$ ./src/extract.py [-y <year>]
+$ ./core/extract.py [-y <year>]
 ```
 
 ### Year
