@@ -2,6 +2,49 @@
 
 This document tracks the history for notable changes to **Echoes**.
 
+## [0.1.2] - 2026-12-09
+
+Maintenance release adding a test suite, reorganizing the project structure and making the installation more robust.
+
+### Added
+
+- Unit tests for the `management`, `analyze` and `serialization` modules
+- Integration tests for the `extract` and `log` scripts
+- Helpers module for tests
+- Version checks for Python and Node.js in `install.sh`
+- `engines` in `web/package.json`
+
+### Changed
+
+- Moved `install.sh` and `run_tests.sh` to a new `scripts/` directory
+- Renamed `src/` to `core/`
+- `install.sh` now installs dependencies with `npm ci` and prints a cleaner output
+- Completed and improved type annotations
+- Updated web dependencies (including ESLint 9 → 10)
+
+### Fixed
+
+- Averages and durations in `export_statistics` are now consistently rounded (instead of sometimes truncated)
+- Cronjobs creation now supports paths containing spaces
+
+### Migration
+
+Installations of a previous version will stop logging listens after this update, because their cronjobs still point to `src/`. To migrate, run:
+
+```bash
+$ ./scripts/install.sh
+```
+
+Also, some exported values may slightly differ from previous exports because of a rounding issue. To correct a previous year export, run:
+
+```bash
+$ python3 core/extract.py --year <YEAR>
+```
+
+### Notes
+
+- AppleScript calls are mocked in tests, the real interaction with Apple Music is not covered
+
 ## [0.1.1] - 2026-12-07
 
 Maintenance release improving the installation, the robustness of the scripts and the code structure.
