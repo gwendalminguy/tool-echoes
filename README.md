@@ -8,8 +8,8 @@ Echoes logs an entry in a history database for every song listened locally throu
 
 ## Status
 
-**v0.1.1** - Quality & Reliability Improvement \
-Includes a centralized database access, an atomic export of statistics and a more reliable installation.
+**v0.1.2** - Test Coverage & Organization Improvement \
+Includes a test suite covering Python modules and scripts, and a clearer organization.
 
 ## Features
 
@@ -51,6 +51,7 @@ The project contains several files and directories, which are the following:
 | `data/exports/<year>.json` | The JSON files containing statistics for each year. |
 | [`scripts/install.sh`](scripts/install.sh) | The bash script setting automations to log entries and export statistics. |
 | [`scripts/run_tests.sh`](scripts/run_tests.sh) | The bash script running the test suite. |
+| [`tests/`](tests/) | The test suite directory. |
 | [`web/`](web/) | The React dashboard application for statistics visualization. |
 | [`CHANGELOG.md`](CHANGELOG.md) | The markdown file listing the changes history of the project. |
 | [`LICENSE`](LICENSE) | The text file defining the license of the project. |
