@@ -16,8 +16,8 @@ fi
 # Setting Paths
 ROOT_DIRECTORY="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 WEB_DIRECTORY="$ROOT_DIRECTORY/web"
-LOG=$(realpath "$ROOT_DIRECTORY/src/log.py")
-EXTRACT=$(realpath "$ROOT_DIRECTORY/src/extract.py")
+LOG=$(realpath "$ROOT_DIRECTORY/core/log.py")
+EXTRACT=$(realpath "$ROOT_DIRECTORY/core/extract.py")
 PYTHON=$(command -v python3)
 
 mkdir -p "$ROOT_DIRECTORY/data/exports"

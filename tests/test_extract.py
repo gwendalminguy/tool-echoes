@@ -31,7 +31,7 @@ class TestExtract(TemporaryDatabaseTestCase):
 
         # Temporary Project
         self.root = directory.name
-        source = os.path.join(self.root, "src")
+        source = os.path.join(self.root, "core")
 
         os.makedirs(source)
 

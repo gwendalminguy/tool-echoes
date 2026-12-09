@@ -28,7 +28,7 @@ class TestLog(TemporaryDatabaseTestCase):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
 
-        source = os.path.join(directory.name, "src")
+        source = os.path.join(directory.name, "core")
 
         os.makedirs(source)
 

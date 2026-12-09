@@ -45,12 +45,12 @@ The project contains several files and directories, which are the following:
 | `data/exports/<year>.json` | The JSON files containing statistics for each year. |
 | [`scripts/install.sh`](scripts/install.sh) | The bash script setting automations to log entries and export statistics. |
 | [`scripts/run_tests.sh`](scripts/run_tests.sh) | The bash script running the test suite. |
-| [`src/analyze.py`](src/analyze.py) | The Python module containing functions to create statistics from the history database. |
-| [`src/database.py`](src/database.py) | The Python module containing functions to access the history database. |
-| [`src/extract.py`](src/extract.py) | The Python script to extract statistics. |
-| [`src/log.py`](src/log.py) | The Python script to log entries in the history database. |
-| [`src/management.py`](src/management.py) | The Python module containing functions to manage the history database. |
-| [`src/serialization.py`](src/serialization.py) | The Python module containing functions to serialize statistics in JSON format. |
+| [`core/analyze.py`](core/analyze.py) | The Python module containing functions to create statistics from the history database. |
+| [`core/database.py`](core/database.py) | The Python module containing functions to access the history database. |
+| [`core/extract.py`](core/extract.py) | The Python script to extract statistics. |
+| [`core/log.py`](core/log.py) | The Python script to log entries in the history database. |
+| [`core/management.py`](core/management.py) | The Python module containing functions to manage the history database. |
+| [`core/serialization.py`](core/serialization.py) | The Python module containing functions to serialize statistics in JSON format. |
 | [`web/`](web/) | The React dashboard application for statistics visualization. |
 | [`CHANGELOG.md`](CHANGELOG.md) | The markdown file listing the changes history of the project. |
 | [`LICENSE`](LICENSE) | The text file defining the license of the project. |
@@ -90,11 +90,11 @@ If desired, this installation can also be achieved manually, using the `Crontab`
 $ crontab -e
 ```
 
-This will invoke a text editor, in which the following lines must be written (paths must be changed to match the locations of python3, of `src/log.py` and of `src/extract.py` files):
+This will invoke a text editor, in which the following lines must be written (paths must be changed to match the locations of python3, of `core/log.py` and of `core/extract.py` files):
 
 ```
-* * * * * <path/to/python3> <path/to/tool-echoes/src/log.py>
-0 */6 * * * <path/to/python3> <path/to/tool-echoes/src/extract.py>
+* * * * * <path/to/python3> <path/to/tool-echoes/core/log.py>
+0 */6 * * * <path/to/python3> <path/to/tool-echoes/core/extract.py>
 ```
 
 One other command needs to be run, in order to let Echoes work. It will create the `data/exports/` directory:
@@ -128,7 +128,7 @@ This will open the default web browser and display a dashboard with several stat
 Although the statistics are updated automatically every six hours, it be achieved manually using the following command:
 
 ```
-$ ./src/extract.py [-y <year>]
+$ ./core/extract.py [-y <year>]
 ```
 
 ### Year
