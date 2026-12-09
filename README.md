@@ -56,6 +56,22 @@ The project contains several files and directories, which are the following:
 | [`LICENSE`](LICENSE) | The text file defining the license of the project. |
 | [`README.md`](README.md) | The markdown file introducting the project. |
 
+## Prerequisites
+
+Before installing Echoes, the following requirements must be met:
+
+- **macOS** with the **Apple Music** application
+- **Python 3.10** or later
+- **Node.js** **20.19+**, **22.13+** or **24+**
+
+The installed versions can be checked with:
+
+```
+$ python3 --version
+$ node --version
+$ npm --version
+```
+
 ## Installation
 
 In order to install Echoes, the two steps of this guide must be followed:
