@@ -71,6 +71,38 @@ function StoriesDisplay() {
             />
           ),
         },
+        {
+          id: "top-albums",
+          render: (ref) => (
+            <RankingStory
+              ref={ref}
+              year={year}
+              title="Top Albums"
+              items={Object.values(statistics.top?.albums ?? [])
+                .slice(0, TOP_SIZE)
+                .map((item) => ({
+                  primary: item.album,
+                  secondary: `${item.artist} (${formatNumber(item.duration)} minutes)`,
+                }))}
+            />
+          ),
+        },
+        {
+          id: "top-genres",
+          render: (ref) => (
+            <RankingStory
+              ref={ref}
+              year={year}
+              title="Top Genres"
+              items={Object.values(statistics.top?.genres ?? [])
+                .slice(0, TOP_SIZE)
+                .map((item) => ({
+                  primary: item.genre,
+                  secondary: `${formatNumber(item.duration)} minutes`,
+                }))}
+            />
+          ),
+        },
       ]
     : [];
 
