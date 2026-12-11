@@ -3,6 +3,7 @@ import { Share2 } from "lucide-react";
 
 import { useStatistics } from "../context/StatisticsContext";
 
+import StoriesCarousel from "./stories/StoriesCarousel";
 import IntroStory from "./stories/templates/IntroStory";
 import RankingStory from "./stories/templates/RankingStory";
 import { exportStory } from "./stories/utils/exportStory";
@@ -105,27 +106,17 @@ function StoriesDisplay() {
 
       {/* Modal */}
       <dialog ref={dialogRef} className="modal" onClose={() => setOpen(false)}>
-        <div className="modal-box w-11/12 max-w-7xl">
+        <div className="modal-box w-11/12 max-w-xl">
           <h3 className="text-lg font-semibold mb-5">Stories {year}</h3>
 
           {/* Stories Carousel */}
           {open && (
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 justify-items-center">
-              {stories.map((story, index) => (
-                <div key={story.id} className="flex flex-col items-center gap-3">
-                  <div className="stories-preview">
-                    <div className="stories-preview-scale">
-                      {story.render((element) => {
-                        storyRefs.current[index] = element;
-                      })}
-                    </div>
-                  </div>
-                  <button className="btn btn-sm" onClick={() => download(index)} disabled={busy}>
-                    Download
-                  </button>
-                </div>
-              ))}
-            </div>
+            <StoriesCarousel
+              stories={stories}
+              refs={storyRefs}
+              onDownload={download}
+              busy={busy}
+            />
           )}
 
           <div className="modal-action">
