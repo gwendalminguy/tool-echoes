@@ -10,7 +10,7 @@ function numberFontSize(text) {
   return 60;
 }
 
-const IntroStory = forwardRef(function IntroStory({ year, totalDuration, totalCount, uniqueArtists }, ref) {
+const IntroStory = forwardRef(function IntroStory({ year, totalDuration, uniqueTitles, uniqueArtists }, ref) {
   const minutes = formatNumber(totalDuration);
 
   return (
@@ -21,7 +21,7 @@ const IntroStory = forwardRef(function IntroStory({ year, totalDuration, totalCo
         </div>
         <div className="story-intro-unit">minutes of music</div>
         <div className="story-intro-detail">
-          {formatNumber(totalCount)} titles from {formatNumber(uniqueArtists)} artists
+          {formatNumber(uniqueTitles)} different titles from {formatNumber(uniqueArtists)} artists
         </div>
       </div>
     </BaseStory>

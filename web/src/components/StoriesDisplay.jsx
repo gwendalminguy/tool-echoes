@@ -34,7 +34,7 @@ function StoriesDisplay() {
               ref={ref}
               year={year}
               totalDuration={statistics.summary?.durations?.total_duration ?? 0}
-              totalCount={statistics.summary?.counts?.total_count ?? 0}
+              uniqueTitles={statistics.summary?.items?.total_unique_titles ?? 0}
               uniqueArtists={statistics.summary?.items?.total_unique_artists ?? 0}
             />
           ),
