@@ -1,0 +1,60 @@
+/* ------------------------------
+   Story Format:  9:16
+   Display Size:  360 x 640
+   Export Ratio:  3
+   Export Size:   1080 x 1920
+   ------------------------------ */
+
+.story {
+  --story-night: #17133f;
+  --story-indigo: #4f46e5;
+  --story-mist: #c7c3ff;
+  --story-light: #f3f1ff;
+
+  position: relative;
+  box-sizing: border-box;
+  width: 360px;
+  height: 640px;
+  overflow: hidden;
+  background: var(--story-night);
+  color: var(--story-light);
+  font-family: "Bricolage Grotesque Variable", system-ui, sans-serif;
+}
+
+/* Concentric Circles */
+.story::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 100% 100%, transparent 0, var(--story-night) 85%),
+    repeating-radial-gradient(
+      circle at 100% 100%,
+      transparent 0 26px,
+      rgba(79, 70, 229, 0.55) 26px 28px
+    );
+}
+
+/* Safety Zone */
+.story-content {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 84px 28px 96px;
+}
+
+.story-brand {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--story-mist);
+}
+
+.story-heading {
+  margin: 20px 0 24px;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
