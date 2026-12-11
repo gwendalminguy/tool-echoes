@@ -1,4 +1,5 @@
 import YearSelector from "./YearSelector";
+import StoriesDisplay from "./StoriesDisplay";
 import ThemeSwitch from "./ThemeSwitch";
 
 function Navbar({ year, setYear }) {
@@ -13,8 +14,11 @@ function Navbar({ year, setYear }) {
         {/* Year Selector */}
         <YearSelector year={year} setYear={setYear} />
 
-        {/* Theme Switch */}
-        <ThemeSwitch />
+        {/* Action Buttons */}
+        <div className="flex items-center gap-3">
+          <StoriesDisplay />
+          <ThemeSwitch />
+        </div>
       </div>
     </nav>
   );

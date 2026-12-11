@@ -1,0 +1,149 @@
+import { useRef, useState } from "react";
+import { Share2 } from "lucide-react";
+
+import { useStatistics } from "../context/StatisticsContext";
+
+import IntroStory from "./stories/templates/IntroStory";
+import RankingStory from "./stories/templates/RankingStory";
+import { exportStory } from "./stories/utils/exportStory";
+import { formatNumber } from "./stories/utils/formatNumber";
+
+const TOP_SIZE = 5;
+
+function StoriesDisplay() {
+  const { statistics, year } = useStatistics();
+
+  const dialogRef = useRef(null);
+  const storyRefs = useRef([]);
+
+  const [open, setOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
+
+  const openDialog = () => {
+    setOpen(true);
+    dialogRef.current?.showModal();
+  };
+
+  const stories = statistics
+    ? [
+        {
+          id: "intro",
+          render: (ref) => (
+            <IntroStory
+              ref={ref}
+              year={year}
+              totalDuration={statistics.summary?.durations?.total_duration ?? 0}
+              totalCount={statistics.summary?.counts?.total_count ?? 0}
+              uniqueArtists={statistics.summary?.items?.total_unique_artists ?? 0}
+            />
+          ),
+        },
+        {
+          id: "top-artists",
+          render: (ref) => (
+            <RankingStory
+              ref={ref}
+              year={year}
+              title="Top Artists"
+              items={Object.values(statistics.top?.artists ?? [])
+                .slice(0, TOP_SIZE)
+                .map((item) => ({
+                  primary: item.artist,
+                  secondary: `${formatNumber(item.duration)} minutes`,
+                }))}
+            />
+          ),
+        },
+        {
+          id: "top-titles",
+          render: (ref) => (
+            <RankingStory
+              ref={ref}
+              year={year}
+              title="Top Titles"
+              items={Object.values(statistics.top?.titles ?? [])
+                .slice(0, TOP_SIZE)
+                .map((item) => ({
+                  primary: item.title,
+                  secondary: `${item.artist} (${formatNumber(item.times)} plays)`,
+                }))}
+            />
+          ),
+        },
+      ]
+    : [];
+
+  const download = async (index) => {
+    const node = storyRefs.current[index];
+    if (!node) return;
+
+    try {
+      await exportStory(node, `echoes-${year}-${stories[index].id}`);
+    } catch (error) {
+      console.error("Story export failed:", error);
+    }
+  };
+
+  const downloadAll = async () => {
+    setBusy(true);
+    for (let index = 0; index < stories.length; index++) {
+      await download(index);
+    }
+    setBusy(false);
+  };
+
+  return (
+    <>
+      <button
+        className="btn border border-base-300 rounded-md py-4"
+        onClick={openDialog}
+        disabled={!statistics}
+        aria-label="Open stories"
+      >
+        <Share2 size={20} className="text-primary" />
+      </button>
+
+      {/* Modal */}
+      <dialog ref={dialogRef} className="modal" onClose={() => setOpen(false)}>
+        <div className="modal-box w-11/12 max-w-7xl">
+          <h3 className="text-lg font-semibold mb-5">Stories {year}</h3>
+
+          {/* Stories Carousel */}
+          {open && (
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 justify-items-center">
+              {stories.map((story, index) => (
+                <div key={story.id} className="flex flex-col items-center gap-3">
+                  <div className="stories-preview">
+                    <div className="stories-preview-scale">
+                      {story.render((element) => {
+                        storyRefs.current[index] = element;
+                      })}
+                    </div>
+                  </div>
+                  <button className="btn btn-sm" onClick={() => download(index)} disabled={busy}>
+                    Download
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div className="modal-action">
+            <button className="btn btn-primary" onClick={downloadAll} disabled={busy}>
+              Download All
+            </button>
+            <form method="dialog">
+              <button className="btn">Close</button>
+            </form>
+          </div>
+        </div>
+
+        <form method="dialog" className="modal-backdrop">
+          <button>close</button>
+        </form>
+      </dialog>
+    </>
+  );
+}
+
+export default StoriesDisplay;
