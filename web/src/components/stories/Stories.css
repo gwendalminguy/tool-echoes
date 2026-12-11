@@ -89,3 +89,51 @@
   line-height: 1.35;
   color: var(--story-mist);
 }
+
+/* ----- RankingStory ----- */
+
+.story-ranking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+}
+
+.story-ranking-item {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  column-gap: 8px;
+  align-items: baseline;
+}
+
+.story-ranking-number {
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--story-mist);
+  font-variant-numeric: tabular-nums;
+}
+
+.story-ranking-text {
+  min-width: 0;
+}
+
+.story-ranking-primary {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.15;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.story-ranking-secondary {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--story-mist);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
