@@ -138,8 +138,8 @@ function StoriesDisplay() {
 
       {/* Modal */}
       <dialog ref={dialogRef} className="modal" onClose={() => setOpen(false)}>
-        <div className="modal-box w-11/12 max-w-xl">
-          <h3 className="text-lg font-semibold mb-5">Stories {year}</h3>
+        <div className="modal-box w-11/12 max-w-xl divide-y divide-base-content/10">
+          <h3 className="text-lg font-semibold mb-5 pb-3">Stories {year}</h3>
 
           {/* Stories Carousel */}
           {open && (
@@ -152,12 +152,12 @@ function StoriesDisplay() {
           )}
 
           <div className="modal-action">
-            <button className="btn btn-primary" onClick={downloadAll} disabled={busy}>
+            <form method="dialog">
+              <button className="btn border border-base-300 rounded-md">Close</button>
+            </form>
+            <button className="btn btn-primary rounded-md" onClick={downloadAll} disabled={busy}>
               Download All
             </button>
-            <form method="dialog">
-              <button className="btn">Close</button>
-            </form>
           </div>
         </div>
 

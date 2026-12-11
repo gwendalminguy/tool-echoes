@@ -89,7 +89,7 @@ function StoriesCarousel({ stories, refs, onDownload, busy }) {
         </button>
       </div>
 
-      <button className="btn btn-sm" onClick={() => onDownload(current)} disabled={busy}>
+      <button className="btn border border-base-300 rounded-md mb-5" onClick={() => onDownload(current)} disabled={busy}>
         Download
       </button>
     </div>
