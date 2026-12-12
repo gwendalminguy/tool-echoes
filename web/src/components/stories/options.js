@@ -21,6 +21,11 @@ export const FONTS = {
     family: '"Fraunces Variable"',
     load: () => import("@fontsource-variable/fraunces"),
   },
+  sofia: {
+    label: "Sofia Sans Condensed",
+    family: '"Sofia Sans Condensed Variable"',
+    load: () => import("@fontsource-variable/sofia-sans-condensed"),
+  },
 };
 
 export const DEFAULT_SETTINGS = {
