@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Share2, Settings } from "lucide-react";
+import { Share2 } from "lucide-react";
 
 import { useStatistics } from "../context/StatisticsContext";
 
@@ -21,11 +21,9 @@ function StoriesDisplay() {
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [sessionKey, setSessionKey] = useState(0);
-  const [settingsMode, setSettingsMode] = useState(false);
 
 const openDialog = () => {
   setSessionKey((key) => key + 1);
-  setSettingsMode(() => false);
 
   dialogRef.current?.showModal();
 };
@@ -146,9 +144,6 @@ const openDialog = () => {
         <div className="modal-box w-11/12 max-w-xl h-21/24 divide-y divide-base-content/10 flex flex-col justify-between">
           <div className="flex justify-between mb-5 pb-3">
             <h3 className="text-lg font-semibold">Stories {year}</h3>
-            <button role="button" className="btn border border-base-300 rounded-md py-4" onClick={() => setSettingsMode(!settingsMode)}>
-              <Settings size={20} className="text-primary" />
-            </button>
           </div>
 
           {/* Stories Carousel */}
@@ -164,7 +159,7 @@ const openDialog = () => {
                 />
               </div>
 
-              {settingsMode && <StoriesSettings />}
+              <StoriesSettings />
             </div>
           )}
 

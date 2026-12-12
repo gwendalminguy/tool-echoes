@@ -13,6 +13,7 @@ function StoriesSettings() {
 
   return (
     <div className="flex flex-col gap-4 w-full sm:w-56">
+      <h4 className="text-lg font-semibold">Settings</h4>
       {GROUPS.map(({ key, label, options }) => {
         const entries = Object.entries(options);
 
