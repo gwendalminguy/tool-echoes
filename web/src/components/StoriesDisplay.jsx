@@ -1,9 +1,10 @@
 import { useRef, useState } from "react";
-import { Share2 } from "lucide-react";
+import { Share2, Settings } from "lucide-react";
 
 import { useStatistics } from "../context/StatisticsContext";
 
 import StoriesCarousel from "./stories/StoriesCarousel";
+import StoriesSettings from "./stories/StoriesSettings";
 import IntroStory from "./stories/templates/IntroStory";
 import RankingStory from "./stories/templates/RankingStory";
 import { exportStory } from "./stories/utils/exportStory";
@@ -19,11 +20,15 @@ function StoriesDisplay() {
 
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [sessionKey, setSessionKey] = useState(0);
+  const [settingsMode, setSettingsMode] = useState(false);
 
-  const openDialog = () => {
-    setOpen(true);
-    dialogRef.current?.showModal();
-  };
+const openDialog = () => {
+  setSessionKey((key) => key + 1);
+  setSettingsMode(() => false);
+
+  dialogRef.current?.showModal();
+};
 
   const stories = statistics
     ? [
@@ -138,17 +143,29 @@ function StoriesDisplay() {
 
       {/* Modal */}
       <dialog ref={dialogRef} className="modal" onClose={() => setOpen(false)}>
-        <div className="modal-box w-11/12 max-w-xl divide-y divide-base-content/10">
-          <h3 className="text-lg font-semibold mb-5 pb-3">Stories {year}</h3>
+        <div className="modal-box w-11/12 max-w-xl h-21/24 divide-y divide-base-content/10 flex flex-col justify-between">
+          <div className="flex justify-between mb-5 pb-3">
+            <h3 className="text-lg font-semibold">Stories {year}</h3>
+            <button role="button" className="btn border border-base-300 rounded-md py-4" onClick={() => setSettingsMode(!settingsMode)}>
+              <Settings size={20} className="text-primary" />
+            </button>
+          </div>
 
           {/* Stories Carousel */}
-          {open && (
-            <StoriesCarousel
-              stories={stories}
-              refs={storyRefs}
-              onDownload={download}
-              busy={busy}
-            />
+          {sessionKey > 0 && (
+            <div className="flex flex-col sm:flex-row gap-6 items-center sm:items-start justify-center">
+              <div className="w-full sm:flex-1 min-w-0">
+                <StoriesCarousel
+                  key={sessionKey}
+                  stories={stories}
+                  refs={storyRefs}
+                  onDownload={download}
+                  busy={busy}
+                />
+              </div>
+
+              {settingsMode && <StoriesSettings />}
+            </div>
           )}
 
           <div className="modal-action">
