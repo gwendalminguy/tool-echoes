@@ -14,6 +14,7 @@
   background: var(--story-night);
   color: var(--story-light);
   font-family: var(--story-font, "Bricolage Grotesque Variable"), system-ui, sans-serif;
+  --number-max: 120px;
 }
 
 /* ----- Colors ----- */
@@ -98,11 +99,20 @@
   margin-top: auto;
 }
 
+.story-intro-number {
+  display: inline-block;
+  white-space: nowrap;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
 .story[data-design="echo"] .story-intro-number {
   text-shadow:
-    0 -14px 0 color-mix(in srgb, var(--story-mist) 45%, transparent),
-    0 -28px 0 color-mix(in srgb, var(--story-mist) 25%, transparent),
-    0 -42px 0 color-mix(in srgb, var(--story-mist) 10%, transparent);
+    0 -0.17em 0 color-mix(in srgb, var(--story-mist) 30%, transparent),
+    0 -0.33em 0 color-mix(in srgb, var(--story-mist) 20%, transparent),
+    0 -0.5em 0 color-mix(in srgb, var(--story-mist) 10%, transparent);
 }
 
 .story-intro-unit {
