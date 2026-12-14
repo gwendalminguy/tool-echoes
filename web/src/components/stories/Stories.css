@@ -122,6 +122,11 @@
     0 -0.5em 0 color-mix(in srgb, var(--story-mist) 10%, transparent);
 }
 
+.story[data-design="poster"] .story-intro-number {
+  padding-bottom: 14px;
+  border-bottom: 4px solid var(--story-light);
+}
+
 .story-intro-unit {
   margin-top: 14px;
   font-size: 24px;
