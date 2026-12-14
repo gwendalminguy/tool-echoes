@@ -7,7 +7,7 @@ import StoriesCarousel from "./stories/StoriesCarousel";
 import StoriesSettings from "./stories/StoriesSettings";
 import IntroStory from "./stories/templates/IntroStory";
 import RankingStory from "./stories/templates/RankingStory";
-import { exportStory } from "./stories/utils/exportStory";
+import { exportStory, exportAllStories } from "./stories/utils/exportStory";
 import { formatNumber } from "./stories/utils/formatNumber";
 
 const TOP_SIZE = 5;
@@ -123,10 +123,19 @@ const openDialog = () => {
 
   const downloadAll = async () => {
     setBusy(true);
-    for (let index = 0; index < stories.length; index++) {
-      await download(index);
+
+    try {
+      const items = stories.map((story, index) => ({
+        node: storyRefs.current[index],
+        name: `${String(index + 1).padStart(2, "0")}-${story.id}`,
+      }));
+
+      await exportAllStories(items, `echoes-${year}-stories`);
+    } catch (error) {
+      console.error("Stories export failed:", error);
+    } finally {
+      setBusy(false);
     }
-    setBusy(false);
   };
 
   return (
