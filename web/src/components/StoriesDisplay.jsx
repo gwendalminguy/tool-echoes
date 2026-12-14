@@ -179,7 +179,7 @@ const openDialog = () => {
 
                   <div className="flex gap-2 sm:mt-auto">
                     <button
-                      className="btn btn-sm flex-1 rounded-md"
+                      className="btn btn-sm border border-base-300 flex-1 rounded-md"
                       onClick={() => download(current)}
                       disabled={busy}
                       aria-label="Download this story"

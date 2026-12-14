@@ -21,7 +21,7 @@ function StoriesSettings() {
           <label key={key} className="flex flex-col gap-1">
             <span className="text-sm font-medium mb-1">{label}</span>
             <select
-              className="select select-sm w-full cursor-pointer"
+              className="select select-sm bg-base-200 w-full cursor-pointer"
               value={settings[key]}
               onChange={(event) => setSetting(key, event.target.value)}
               disabled={entries.length < 2}
