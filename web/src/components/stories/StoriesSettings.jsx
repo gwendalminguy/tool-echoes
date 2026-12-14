@@ -12,14 +12,14 @@ function StoriesSettings() {
   const { setSetting } = settings;
 
   return (
-    <div className="flex flex-col gap-4 w-full sm:w-56">
-      <h4 className="text-lg font-semibold">Settings</h4>
+    <div className="flex flex-col gap-5 w-full sm:w-56">
+      <h4 className="text-sm uppercase font-semibold">Settings</h4>
       {GROUPS.map(({ key, label, options }) => {
         const entries = Object.entries(options);
 
         return (
           <label key={key} className="flex flex-col gap-1">
-            <span className="text-sm font-medium">{label}</span>
+            <span className="text-sm font-medium mb-1">{label}</span>
             <select
               className="select select-sm w-full cursor-pointer"
               value={settings[key]}

@@ -1,9 +1,8 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 
 // Carousel "Scroll Snap"
-function StoriesCarousel({ stories, refs, onDownload, busy }) {
+function StoriesCarousel({ stories, refs, current, setCurrent }) {
   const scrollerRef = useRef(null);
-  const [current, setCurrent] = useState(0);
 
   const lastIndex = stories.length - 1;
 
@@ -44,7 +43,7 @@ function StoriesCarousel({ stories, refs, onDownload, busy }) {
         {stories.map((story, index) => (
           <div key={story.id} className="carousel-item w-full justify-center">
             {/* Preview 75 % */}
-            <div className="w-[270px] h-[480px] overflow-hidden rounded-xl">
+            <div className="w-[270px] h-[480px] overflow-hidden rounded-xl border border-base-300">
               <div className="w-[360px] h-[640px] scale-75 origin-top-left">
                 {story.render((element) => {
                   refs.current[index] = element;
@@ -88,10 +87,6 @@ function StoriesCarousel({ stories, refs, onDownload, busy }) {
           →
         </button>
       </div>
-
-      <button className="btn border border-base-300 rounded-md mb-5" onClick={() => onDownload(current)} disabled={busy}>
-        Download
-      </button>
     </div>
   );
 }
