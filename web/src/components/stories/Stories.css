@@ -33,6 +33,13 @@
   --story-light: #effaf3;
 }
 
+.story[data-color="fuchsia"] {
+  --story-night: #2a0d35;
+  --story-accent: #e050c0;
+  --story-mist: #f3c3ec;
+  --story-light: #fff1fc;
+}
+
 /* ----- Designs ----- */
 
 .story[data-design="echo"]::before {

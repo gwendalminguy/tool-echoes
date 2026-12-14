@@ -8,6 +8,7 @@ export const DESIGNS = {
 export const COLORS = {
   indigo: { label: "Indigo" },
   forest: { label: "Forest" },
+  fuchsia: { label: "Fuchsia" },
 };
 
 export const FONTS = {
