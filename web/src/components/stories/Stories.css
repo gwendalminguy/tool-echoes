@@ -5,20 +5,9 @@
    Export Size:   1080 x 1920
    ------------------------------ */
 
-.story {
-  position: relative;
-  box-sizing: border-box;
-  width: 360px;
-  height: 640px;
-  overflow: hidden;
-  background: var(--story-night);
-  color: var(--story-light);
-  font-family: var(--story-font, "Bricolage Grotesque Variable"), system-ui, sans-serif;
-  --number-max: 120px;
-}
-
 /* ----- Colors ----- */
 
+.story,
 .story[data-color="indigo"] {
   --story-night: #17133f;
   --story-accent: #7a72f5;
@@ -40,7 +29,42 @@
   --story-light: #fff1fc;
 }
 
-/* ----- Designs ----- */
+/* ----- Frame ----- */
+
+.story {
+  /* Tokens */
+  --number-max: 120px;
+  --story-pad-top: 84px;
+  --story-pad-x: 28px;
+  --story-pad-bottom: 96px;
+
+  position: relative;
+  box-sizing: border-box;
+  width: 360px;
+  height: 640px;
+  overflow: hidden;
+  background: var(--story-night);
+  color: var(--story-light);
+
+  /* Baseline (Override Browser Defaults) */
+  font-family: var(--story-font, "Bricolage Grotesque Variable"), system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-align: left;
+}
+
+.story-content {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--story-pad-top) var(--story-pad-x) var(--story-pad-bottom);
+}
+
+/* ----- Design Decorations ----- */
 
 .story[data-design="echo"]::before {
   content: "";
@@ -55,21 +79,9 @@
     );
 }
 
-.story[data-design="poster"]::before {
-  display: none;
-}
+/* ----- Shared ----- */
 
-/* Safety Zone */
-.story-content {
-  position: relative;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  padding: 84px 28px 96px;
-}
-
-.story[data-design="echo"] .story-brand {
+.story-brand {
   font-size: 15px;
   font-weight: 600;
   color: var(--story-accent);
@@ -79,10 +91,9 @@
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--story-accent);
 }
 
-.story[data-design="echo"] .story-heading {
+.story-heading {
   margin: 20px 0 24px;
   font-size: 34px;
   font-weight: 800;
@@ -91,12 +102,13 @@
 }
 
 .story[data-design="poster"] .story-heading {
-  margin: 20px 0 24px;
-  font-size: 44px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  font-size: 42px;
   line-height: 0.9;
   letter-spacing: -0.03em;
   text-transform: uppercase;
-  padding-bottom: 14px;
+  white-space: nowrap;
   border-bottom: 4px solid var(--story-light);
 }
 
@@ -149,20 +161,21 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  overflow: hidden;
 }
 
-.story[data-design="echo"] .story-ranking-item {
+.story-ranking-item {
   display: grid;
   grid-template-columns: 30px 1fr;
   column-gap: 8px;
-  align-items: baseline;
+  align-items: stretch;
+}
+
+.story[data-design="poster"] .story-ranking-list {
+  gap: 8px;
 }
 
 .story[data-design="poster"] .story-ranking-item {
-  display: grid;
-  grid-template-columns: 30px 1fr;
-  padding-bottom: 12px;
+  padding-bottom: 8px;
   border-bottom: 2px solid color-mix(in srgb, var(--story-light) 25%, transparent);
 }
 
