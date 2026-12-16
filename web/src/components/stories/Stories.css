@@ -13,6 +13,7 @@
   --story-accent: #7a72f5;
   --story-mist: #c7c3ff;
   --story-light: #f3f1ff;
+  --story-shift: #008fef;
 }
 
 .story[data-color="forest"] {
@@ -20,6 +21,7 @@
   --story-accent: #2f9e63;
   --story-mist: #b9e0c9;
   --story-light: #effaf3;
+  --story-shift: #009ea0;
 }
 
 .story[data-color="fuchsia"] {
@@ -27,6 +29,7 @@
   --story-accent: #e050c0;
   --story-mist: #f3c3ec;
   --story-light: #fff1fc;
+  --story-shift: #a56cff;
 }
 
 /* ----- Frame ----- */
@@ -66,6 +69,7 @@
 
 /* ----- Design Decorations ----- */
 
+/* Concentric Circles */
 .story[data-design="echo"]::before {
   content: "";
   position: absolute;
@@ -77,6 +81,17 @@
       transparent 0 26px,
       color-mix(in srgb, var(--story-accent) 55%, transparent) 26px 28px
     );
+}
+
+/* Radial Gradients */
+.story[data-design="aurora"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle 300px at 100% 6%, color-mix(in srgb, var(--story-accent) 35%, transparent), transparent),
+    radial-gradient(circle 340px at 0% 100%, color-mix(in srgb, var(--story-shift) 25%, transparent), transparent),
+    radial-gradient(circle 240px at 88% 62%, color-mix(in srgb, var(--story-mist) 10%, transparent), transparent);
 }
 
 /* ----- Shared ----- */
@@ -112,6 +127,12 @@
   border-bottom: 4px solid var(--story-light);
 }
 
+.story[data-design="aurora"] .story-heading {
+  font-size: 38px;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+}
+
 /* ----- IntroStory ----- */
 
 .story-intro-body {
@@ -139,6 +160,11 @@
   border-bottom: 4px solid var(--story-light);
 }
 
+.story[data-design="aurora"] .story-intro-number {
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
 .story-intro-unit {
   margin-top: 14px;
   font-size: 24px;
@@ -163,6 +189,14 @@
   list-style: none;
 }
 
+.story[data-design="poster"] .story-ranking-list {
+  gap: 14px;
+}
+
+.story[data-design="aurora"] .story-ranking-list {
+  gap: 8px;
+}
+
 .story-ranking-item {
   display: grid;
   grid-template-columns: 30px 1fr;
@@ -170,18 +204,23 @@
   align-items: stretch;
 }
 
-.story[data-design="poster"] .story-ranking-list {
-  gap: 8px;
-}
-
 .story[data-design="poster"] .story-ranking-item {
   padding-bottom: 8px;
   border-bottom: 2px solid color-mix(in srgb, var(--story-light) 25%, transparent);
 }
 
+.story[data-design="aurora"] .story-ranking-item {
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--story-mist) 14%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--story-mist) 6%, transparent);
+}
+
 .story-ranking-number {
   font-size: 22px;
   font-weight: 300;
+  padding-top: 5px;
+  padding-left: 5px;
   color: var(--story-mist);
   font-variant-numeric: tabular-nums;
 }

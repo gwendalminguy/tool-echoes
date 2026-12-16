@@ -3,6 +3,7 @@
 export const DESIGNS = {
   echo: { label: "Echo" },
   poster: { label: "Poster" },
+  aurora: { label: "Aurora" },
 };
 
 export const COLORS = {
