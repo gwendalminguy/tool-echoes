@@ -4,7 +4,7 @@ import BaseStory from "./BaseStory";
 import { formatNumber } from "../utils/formatNumber";
 import { useFitText } from "../utils/useFitText";
 
-const IntroStory = forwardRef(function IntroStory({ year, totalDuration, uniqueTitles, uniqueArtists }, ref) {
+const IntroStory = forwardRef(function IntroStory({ year, totalDuration, totalCount }, ref) {
   const minutes = formatNumber(totalDuration);
   const numberRef = useFitText(minutes);
 
@@ -16,7 +16,7 @@ const IntroStory = forwardRef(function IntroStory({ year, totalDuration, uniqueT
         </div>
         <div className="story-intro-unit">minutes of music</div>
         <div className="story-intro-detail">
-          {formatNumber(uniqueTitles)} different titles from {formatNumber(uniqueArtists)} artists
+          {formatNumber(totalCount)} plays
         </div>
       </div>
     </BaseStory>
