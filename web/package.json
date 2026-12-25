@@ -15,10 +15,12 @@
     "@fontsource-variable/sofia-sans-condensed": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "html-to-image": "^1.11.13",
+    "i18next": "^26.7.2",
     "jszip": "^3.10.2",
     "lucide-react": "^0.577.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-i18next": "^17.1.13",
     "recharts": "^3.11.3",
     "tailwindcss": "^4.3.5"
   },
