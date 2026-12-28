@@ -1,1 +1,75 @@
-{}
+{
+  "general": {
+    "loading": "Chargement…",
+    "no_data": "Aucune Donnée",
+    "units": {
+      "artists_one": "artiste",
+      "artists_other": "artistes",
+      "albums_one": "album",
+      "albums_other": "albums",
+      "titles_one": "titre",
+      "titles_other": "titres",
+      "genres_one": "genre",
+      "genres_other": "genres"
+    },
+    "minutes_one": "{{count, number}} minute",
+    "minutes_other": "{{count, number}} minutes",
+    "plays_one": "{{count, number}} écoute",
+    "plays_other": "{{count, number}} écoutes"
+  },
+  "dashboard": {
+    "top": {
+      "artists": "Top Artistes",
+      "albums": "Top Albums",
+      "titles": "Top Titres",
+      "genres": "Top Genres"
+    },
+    "statistics": {
+      "daily_average": "Moyenne Quotidienne",
+      "monthly_average": "Moyenne Mensuelle",
+      "total": "Total",
+      "titles": "Titres",
+      "minutes": "Minutes"
+    },
+    "chart": {
+      "title": "Graphique",
+      "top_artist": "Top Artiste",
+      "total_count": "Total Écoutes",
+      "total_duration": "Total Durée",
+      "months": "Mois",
+      "days": "Jours",
+      "count": "Écoutes",
+      "duration": "Durée"
+    }
+  },
+  "stories": {
+    "heading": "Stories {{year}}",
+    "position": "Story {{index}}",
+    "templates": {
+      "intro": {
+        "minutes_one": "minute de musique",
+        "minutes_other": "minutes de musique"
+      },
+      "ranking": {
+        "artists": "Top Artistes",
+        "albums": "Top Albums",
+        "titles": "Top Titres",
+        "genres": "Top Genres"
+      }
+    },
+    "open": "Ouvrir les stories",
+    "close": "Fermer",
+    "previous": "Story précédente",
+    "next": "Story suivante",
+    "download_story": "Télécharger cette story",
+    "download_all": "Télécharger toutes les stories",
+    "story": "Story",
+    "all": "Tout",
+    "settings": {
+      "title": "Paramètres",
+      "design": "Design",
+      "color": "Couleur",
+      "font": "Police"
+    }
+  }
+}
