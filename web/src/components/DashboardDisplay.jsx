@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useStatistics } from "../context/StatisticsContext";
@@ -31,11 +31,6 @@ function DashboardDisplay() {
   const [totalCount, setTotalCount] = useState(null);
   const [totalDuration, setTotalDuration] = useState(null);
 
-  const [dataArtists, setDataArtists] = useState([]);
-  const [dataAlbums, setDataAlbums] = useState([]);
-  const [dataTitles, setDataTitles] = useState([]);
-  const [dataGenres, setDataGenres] = useState([]);
-
   useEffect(() => {
     if (!statistics) return;
 
@@ -50,35 +45,31 @@ function DashboardDisplay() {
     setAverageMonthlyDuration(statistics.summary?.durations?.average_monthly_duration ?? null);
     setTotalCount(statistics.summary?.counts?.total_count ?? null);
     setTotalDuration(statistics.summary?.durations?.total_duration ?? null);
-
-    setDataArtists(
-      Object.values(statistics.top?.artists ?? []).map((item) => ({
-        primary: item.artist,
-        secondary: t("general.minutes", { count: item.duration }),
-      }))
-    );
-
-    setDataAlbums(
-      Object.values(statistics.top?.albums ?? []).map((item) => ({
-        primary: `${item.album}`,
-        secondary: `${item.artist} • ${t("general.minutes", { count: item.duration })}`,
-      }))
-    );
-
-    setDataTitles(
-      Object.values(statistics.top?.titles ?? []).map((item) => ({
-        primary: `${item.title}`,
-        secondary: `${item.artist} • ${t("general.plays", { count: item.times })}`,
-      }))
-    );
-
-    setDataGenres(
-      Object.values(statistics.top?.genres ?? []).map((item) => ({
-        primary: item.genre,
-        secondary: t("general.minutes", { count: item.duration }),
-      }))
-    );
   }, [statistics]);
+
+  const { dataArtists, dataAlbums, dataTitles, dataGenres } = useMemo(() => {
+    const top = (key) => Object.values(statistics?.top?.[key] ?? {});
+    const minutes = (count) => t("general.minutes", { count });
+
+    return {
+      dataArtists: top("artists").map((item) => ({
+        primary: item.artist,
+        secondary: minutes(item.duration),
+      })),
+      dataAlbums: top("albums").map((item) => ({
+        primary: item.album,
+        secondary: `${item.artist} • ${minutes(item.duration)}`,
+      })),
+      dataTitles: top("titles").map((item) => ({
+        primary: item.title,
+        secondary: `${item.artist} • ${t("general.plays", { count: item.times })}`,
+      })),
+      dataGenres: top("genres").map((item) => ({
+        primary: item.genre,
+        secondary: minutes(item.duration),
+      })),
+    };
+  }, [statistics, t]);
 
   if (loading) return <LoadingDisplay cardClass={invisibleCard} />;
   if (!statistics) return <NoDataDisplay cardClass={invisibleCard} year={year} />;
