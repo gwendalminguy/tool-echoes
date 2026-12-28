@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 
 import { useStatistics } from "../context/StatisticsContext";
 
@@ -14,6 +15,8 @@ const visibleCard = "bg-base-100 rounded-2xl shadow-lg p-6 border border-base-20
 const invisibleCard = "rounded-2xl p-6";
 
 function DashboardDisplay() {
+  const { t } = useTranslation();
+
   const { statistics, loading, year } = useStatistics();
 
   const [totalUniqueArtists, setTotalUniqueArtists] = useState(null);
@@ -51,28 +54,28 @@ function DashboardDisplay() {
     setDataArtists(
       Object.values(statistics.top?.artists ?? []).map((item) => ({
         primary: item.artist,
-        secondary: `${item.duration.toLocaleString("fr-FR")} minutes`,
+        secondary: t("general.minutes", { count: item.duration }),
       }))
     );
 
     setDataAlbums(
       Object.values(statistics.top?.albums ?? []).map((item) => ({
         primary: `${item.album}`,
-        secondary: `${item.artist} • ${item.duration.toLocaleString("fr-FR")} minutes`,
+        secondary: `${item.artist} • ${t("general.minutes", { count: item.duration })}`,
       }))
     );
 
     setDataTitles(
       Object.values(statistics.top?.titles ?? []).map((item) => ({
         primary: `${item.title}`,
-        secondary: `${item.artist} • ${item.times.toLocaleString("fr-FR")} times`,
+        secondary: `${item.artist} • ${t("general.plays", { count: item.times })}`,
       }))
     );
 
     setDataGenres(
       Object.values(statistics.top?.genres ?? []).map((item) => ({
         primary: item.genre,
-        secondary: `${item.duration.toLocaleString("fr-FR")} minutes`,
+        secondary: t("general.minutes", { count: item.duration }),
       }))
     );
   }, [statistics]);
@@ -87,16 +90,16 @@ function DashboardDisplay() {
       <ItemCard cardClass={visibleCard} data={totalUniqueTitles} unit="titles" />
       {/* <ItemCard cardClass={visibleCard} data={totalUniqueGenres} unit="genres" /> */}
 
-      <TopCard cardClass={visibleCard} name="Top Artists" data={dataArtists} />
-      <TopCard cardClass={visibleCard} name="Top Albums" data={dataAlbums} />
-      <TopCard cardClass={visibleCard} name="Top Titles" data={dataTitles} />
-      {/* <TopCard cardClass={visibleCard} name="Top Genres" data={dataGenres} /> */}
+      <TopCard cardClass={visibleCard} name={t("dashboard.top.artists")} data={dataArtists} />
+      <TopCard cardClass={visibleCard} name={t("dashboard.top.albums")} data={dataAlbums} />
+      <TopCard cardClass={visibleCard} name={t("dashboard.top.titles")} data={dataTitles} />
+      {/* <TopCard cardClass={visibleCard} name={t("dashboard.top.genres")} data={dataGenres} /> */}
 
-      <NumberCard cardClass={visibleCard} name="Daily Average" dataCount={averageDailyCount} dataDuration={averageDailyDuration} />
-      <NumberCard cardClass={visibleCard} name="Monthly Average" dataCount={averageMonthlyCount} dataDuration={averageMonthlyDuration} />
-      <NumberCard cardClass={visibleCard} name="Total" dataCount={totalCount} dataDuration={totalDuration} />
+      <NumberCard cardClass={visibleCard} name={t("dashboard.statistics.daily_average")} dataCount={averageDailyCount} dataDuration={averageDailyDuration} />
+      <NumberCard cardClass={visibleCard} name={t("dashboard.statistics.monthly_average")} dataCount={averageMonthlyCount} dataDuration={averageMonthlyDuration} />
+      <NumberCard cardClass={visibleCard} name={t("dashboard.statistics.total")} dataCount={totalCount} dataDuration={totalDuration} />
 
-      <ChartCard cardClass={visibleCard} name="Chart" />
+      <ChartCard cardClass={visibleCard} name={t("dashboard.chart.title")} />
     </div>
   );
 }
