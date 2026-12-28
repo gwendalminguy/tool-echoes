@@ -1,7 +1,10 @@
 import { useRef } from "react";
+import { useTranslation } from "react-i18next";
 
 // Carousel "Scroll Snap"
 function StoriesCarousel({ stories, refs, current, setCurrent }) {
+  const { t } = useTranslation();
+
   const scrollerRef = useRef(null);
 
   const lastIndex = stories.length - 1;
@@ -60,7 +63,7 @@ function StoriesCarousel({ stories, refs, current, setCurrent }) {
           disabled={current === 0}
           onClick={() => goTo(current - 1)}
           className={`px-2 cursor-pointer ${current === 0 && "text-gray-400"}`}
-          aria-label="Previous Story"
+          aria-label={t("stories.previous")}
         >
           ←
         </button>
@@ -70,7 +73,7 @@ function StoriesCarousel({ stories, refs, current, setCurrent }) {
             <button
               key={story.id}
               onClick={() => goTo(index)}
-              aria-label={`Story ${index + 1}`}
+              aria-label={t("stories.position", { index: index + 1 })}
               className={`w-3 h-3 rounded-full transition-all duration-300 cursor-pointer ${
                 index === current ? "bg-primary" : "bg-primary/20"
               }`}
@@ -82,7 +85,7 @@ function StoriesCarousel({ stories, refs, current, setCurrent }) {
           disabled={current === lastIndex}
           onClick={() => goTo(current + 1)}
           className={`px-2 cursor-pointer ${current === lastIndex && "text-gray-400"}`}
-          aria-label="Next Story"
+          aria-label={t("stories.next")}
         >
           →
         </button>
