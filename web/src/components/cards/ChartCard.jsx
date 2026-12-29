@@ -111,7 +111,19 @@ function ChartCard({ cardClass, name }) {
                 ? monthName
                 : dayFormat.format(new Date(year, Number(selectedMonth) - 1, Number(dayNumber)));
             }}
-            contentStyle={{ fontSize: "14px", borderRadius: "10px" }}
+            cursor={{
+              stroke: theme === "light" ? "#ccc" : "#444",
+              fill: "var(--color-base-content)",
+              fillOpacity: 0.1,
+            }}
+            contentStyle={{
+              fontSize: "14px",
+              borderRadius: "10px",
+              backgroundColor: "var(--color-base-100)",
+              borderColor: "var(--color-base-300)",
+            }}
+            labelStyle={{ color: "var(--color-base-content)" }}
+            itemStyle={{ color: "var(--color-base-content)" }}
           />
           {metric !== "duration" && (
             <ReferenceLine strokeDasharray="5 5" zIndex={1000} stroke="#4f46e5" y={
