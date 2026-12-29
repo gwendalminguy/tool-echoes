@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useStatistics } from "../context/StatisticsContext";
@@ -19,33 +19,22 @@ function DashboardDisplay() {
 
   const { statistics, loading, year } = useStatistics();
 
-  const [totalUniqueArtists, setTotalUniqueArtists] = useState(null);
-  const [totalUniqueAlbums, setTotalUniqueAlbums] = useState(null);
-  const [totalUniqueTitles, setTotalUniqueTitles] = useState(null);
-  const [totalUniqueGenres, setTotalUniqueGenres] = useState(null);
+  const items = statistics?.summary?.items;
+  const counts = statistics?.summary?.counts;
+  const durations = statistics?.summary?.durations;
 
-  const [averageDailyCount, setAverageDailyCount] = useState(null);
-  const [averageDailyDuration, setAverageDailyDuration] = useState(null);
-  const [averageMonthlyCount, setAverageMonthlyCount] = useState(null);
-  const [averageMonthlyDuration, setAverageMonthlyDuration] = useState(null);
-  const [totalCount, setTotalCount] = useState(null);
-  const [totalDuration, setTotalDuration] = useState(null);
+  const totalUniqueArtists = items?.total_unique_artists ?? null;
+  const totalUniqueAlbums = items?.total_unique_albums ?? null;
+  const totalUniqueTitles = items?.total_unique_titles ?? null;
+  const totalUniqueGenres = items?.total_unique_genres ?? null;
 
-  useEffect(() => {
-    if (!statistics) return;
-
-    setTotalUniqueArtists(statistics.summary?.items?.total_unique_artists ?? null);
-    setTotalUniqueAlbums(statistics.summary?.items?.total_unique_albums ?? null);
-    setTotalUniqueTitles(statistics.summary?.items?.total_unique_titles ?? null);
-    setTotalUniqueGenres(statistics.summary?.items?.total_unique_genres ?? null);
-
-    setAverageDailyCount(statistics.summary?.counts?.average_daily_count ?? null);
-    setAverageDailyDuration(statistics.summary?.durations?.average_daily_duration ?? null);
-    setAverageMonthlyCount(statistics.summary?.counts?.average_monthly_count ?? null);
-    setAverageMonthlyDuration(statistics.summary?.durations?.average_monthly_duration ?? null);
-    setTotalCount(statistics.summary?.counts?.total_count ?? null);
-    setTotalDuration(statistics.summary?.durations?.total_duration ?? null);
-  }, [statistics]);
+  const averageDailyCount = counts?.average_daily_count ?? null;
+  const averageMonthlyCount = counts?.average_monthly_count ?? null;
+  const totalCount = counts?.total_count ?? null;
+  
+  const averageDailyDuration = durations?.average_daily_duration ?? null;
+  const averageMonthlyDuration = durations?.average_monthly_duration ?? null;
+  const totalDuration = durations?.total_duration ?? null;
 
   const { dataArtists, dataAlbums, dataTitles, dataGenres } = useMemo(() => {
     const top = (key) => Object.values(statistics?.top?.[key] ?? {});
