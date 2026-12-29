@@ -21,7 +21,7 @@ function MonthSelector({ allMonths, view, selectedMonth, setSelectedMonth }) {
         ←
       </button>
 
-      <span className={`bg-base-200 px-3 py-1 rounded-full w-30 text-center ${view === "months" && "text-gray-400"}`}>
+      <span className={`bg-base-200 px-3 py-1 rounded-full w-30 text-center capitalize ${view === "months" && "text-gray-400"}`}>
         {monthName}
       </span>
 
