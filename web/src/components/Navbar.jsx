@@ -1,6 +1,7 @@
 import YearSelector from "./YearSelector";
 import StoriesDisplay from "./StoriesDisplay";
 import ThemeSwitch from "./ThemeSwitch";
+import LanguageSwitch from "./LanguageSwitch";
 
 function Navbar({ year, setYear }) {
   return (
@@ -18,6 +19,7 @@ function Navbar({ year, setYear }) {
         <div className="flex items-center gap-3">
           <StoriesDisplay />
           <ThemeSwitch />
+          <LanguageSwitch />
         </div>
       </div>
     </nav>
