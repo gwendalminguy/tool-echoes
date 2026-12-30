@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { Share2, Download } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import { useStatistics } from "../context/StatisticsContext";
 
@@ -8,11 +9,12 @@ import StoriesSettings from "./stories/StoriesSettings";
 import IntroStory from "./stories/templates/IntroStory";
 import RankingStory from "./stories/templates/RankingStory";
 import { exportStory, exportAllStories } from "./stories/utils/exportStory";
-import { formatNumber } from "./stories/utils/formatNumber";
 
 const TOP_SIZE = 5;
 
 function StoriesDisplay() {
+  const { t } = useTranslation();
+
   const { statistics, year } = useStatistics();
 
   const dialogRef = useRef(null);
@@ -48,12 +50,12 @@ const openDialog = () => {
             <RankingStory
               ref={ref}
               year={year}
-              title="Top Artists"
+              title={t("stories.templates.ranking.artists")}
               items={Object.values(statistics.top?.artists ?? [])
                 .slice(0, TOP_SIZE)
                 .map((item) => ({
                   primary: item.artist,
-                  secondary: `${formatNumber(item.duration)} minutes`,
+                  secondary: t("general.minutes", { count: item.duration }),
                 }))}
             />
           ),
@@ -64,12 +66,12 @@ const openDialog = () => {
             <RankingStory
               ref={ref}
               year={year}
-              title="Top Titles"
+              title={t("stories.templates.ranking.titles")}
               items={Object.values(statistics.top?.titles ?? [])
                 .slice(0, TOP_SIZE)
                 .map((item) => ({
                   primary: item.title,
-                  secondary: `${item.artist} (${formatNumber(item.times)} plays)`,
+                  secondary: `${item.artist} (${t("general.plays", { count: item.times })})`,
                 }))}
             />
           ),
@@ -80,12 +82,12 @@ const openDialog = () => {
             <RankingStory
               ref={ref}
               year={year}
-              title="Top Albums"
+              title={t("stories.templates.ranking.albums")}
               items={Object.values(statistics.top?.albums ?? [])
                 .slice(0, TOP_SIZE)
                 .map((item) => ({
                   primary: item.album,
-                  secondary: `${item.artist} (${formatNumber(item.duration)} minutes)`,
+                  secondary: `${item.artist} (${t("general.minutes", { count: item.duration })})`,
                 }))}
             />
           ),
@@ -96,12 +98,12 @@ const openDialog = () => {
             <RankingStory
               ref={ref}
               year={year}
-              title="Top Genres"
+              title={t("stories.templates.ranking.genres")}
               items={Object.values(statistics.top?.genres ?? [])
                 .slice(0, TOP_SIZE)
                 .map((item) => ({
                   primary: item.genre,
-                  secondary: `${formatNumber(item.duration)} minutes`,
+                  secondary: t("general.minutes", { count: item.duration }),
                 }))}
             />
           ),
@@ -143,7 +145,7 @@ const openDialog = () => {
         className="btn border border-base-300 rounded-md py-4"
         onClick={openDialog}
         disabled={!statistics}
-        aria-label="Open stories"
+        aria-label={t("stories.open")}
       >
         <Share2 size={20} className="text-primary" />
       </button>
@@ -152,9 +154,9 @@ const openDialog = () => {
       <dialog ref={dialogRef} className="modal">
         <div className="modal-box w-11/12 max-w-xl flex flex-col justify-between">
           <div className="flex justify-between mb-5 pb-3 border-b border-base-content/10">
-            <h3 className="text-lg font-semibold">Stories {year}</h3>
+            <h3 className="text-lg font-semibold">{t("stories.heading", { year: year })}</h3>
             <form method="dialog">
-              <button className="btn btn-sm btn-circle border border-base-300 absolute right-5 top-5" aria-label="Close">
+              <button className="btn btn-sm btn-circle border border-base-300 absolute right-5 top-5" aria-label={t("stories.close")}>
                 ✕
               </button>
             </form>
@@ -181,17 +183,17 @@ const openDialog = () => {
                       className="btn btn-sm border border-base-300 flex-1 rounded-md"
                       onClick={() => download(current)}
                       disabled={busy}
-                      aria-label="Download this story"
+                      aria-label={t("stories.download_story")}
                     >
-                      <Download size={16} /> Story
+                      <Download size={16} /> {t("stories.story")}
                     </button>
                     <button
                       className="btn btn-sm btn-primary flex-1 rounded-md"
                       onClick={downloadAll}
                       disabled={busy}
-                      aria-label="Download all stories"
+                      aria-label={t("stories.download_all")}
                     >
-                      <Download size={16} /> All
+                      <Download size={16} /> {t("stories.all")}
                     </button>
                   </div>
                 </div>
@@ -200,7 +202,7 @@ const openDialog = () => {
         </div>
 
         <form method="dialog" className="modal-backdrop">
-          <button>close</button>
+          <button>{t("stories.close")}</button>
         </form>
       </dialog>
     </>

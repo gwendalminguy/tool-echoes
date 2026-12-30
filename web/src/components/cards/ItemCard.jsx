@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 import { DiscAlbum, User, Music, AudioLines } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 function ItemCard({ cardClass, data, unit }) {
+  const { t, i18n } = useTranslation();
+
   const iconMap = {
     albums: DiscAlbum,
     artists: User,
@@ -37,7 +40,7 @@ function ItemCard({ cardClass, data, unit }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data]);
 
-  if (!data) return <div className={cardClass}>No Data</div>;
+  if (!data) return <div className={cardClass}>{t("general.no_data")}</div>;
 
   return (
     <div className={`${cardClass} flex flex-col items-center text-center gap-1`}>
@@ -45,10 +48,10 @@ function ItemCard({ cardClass, data, unit }) {
         <IconComponent size={48} color="#4f46e5" />
       </div>
 		  <span className="text-4xl font-semibold">
-        {displayValue.toLocaleString("fr-FR")}
+        {displayValue.toLocaleString(i18n.language)}
       </span>
 		  <span className="text-lg font-medium text-gray-500">
-        {unit}
+        {t(`general.units.${unit}`, { count: data })}
       </span>
     </div>
   );

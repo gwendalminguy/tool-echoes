@@ -1,6 +1,9 @@
 import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 
 function TopCard({ cardClass, name, data }) {
+  const { t } = useTranslation();
+
   const [page, setPage] = useState(0);
   const [isFading, setIsFading] = useState(false);
   const [direction, setDirection] = useState("right");
@@ -35,7 +38,7 @@ function TopCard({ cardClass, name, data }) {
     setPage(0);
   }, [data])
 
-  if (!data || data.length === 0) return <div className={cardClass}>No Data</div>;
+  if (!data || data.length === 0) return <div className={cardClass}>{t("general.no_data")}</div>;
 
   return (
     <div className={`${cardClass} flex flex-col justify-between`}>
