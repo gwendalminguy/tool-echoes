@@ -2,6 +2,7 @@
   "general": {
     "loading": "Chargement…",
     "no_data": "Aucune Donnée",
+    "change_language": "Changer de langue",
     "units": {
       "artists_one": "artiste",
       "artists_other": "artistes",
