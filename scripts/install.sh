@@ -4,21 +4,26 @@ set -euo pipefail
 
 # Setting Colors
 if [[ -t 1 ]]; then
-    GREEN="\033[0;32m"
-    RED="\033[0;31m"
-    RESET="\033[0m"
+  GREEN="\033[0;32m"
+  RED="\033[0;31m"
+  RESET="\033[0m"
 else
-    GREEN=""
-    RED=""
-    RESET=""
+  GREEN=""
+  RED=""
+  RESET=""
 fi
+
+success() {
+  printf "\n%b✓ Success: %s%b\n\n" "$GREEN" "$1" "$RESET"
+  exit 0
+}
 
 fail() {
   printf "\n%b✗ Failure: %s%b\n\n" "$RED" "$1" "$RESET" >&2
   exit 1
 }
 
-# Checking Requirements (node - npm - python3)
+# Checking Requirements (node - npm - python3 - crontab)
 if ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then
   fail "node and npm required but not found."
 fi
@@ -37,6 +42,10 @@ fi
 
 if ! python3 -c 'import sys; sys.exit(sys.version_info < (3, 10))'; then
   fail "python3 3.10 or later required (found $(python3 --version 2>&1))."
+fi
+
+if ! command -v crontab >/dev/null 2>&1; then
+  fail "crontab required but not found."
 fi
 
 # Setting Paths
@@ -67,4 +76,4 @@ TAG="# echoes"
   echo "0 */6 * * * \"$PYTHON\" \"$EXTRACT\" $TAG"
 } | crontab -
 
-printf "\n${GREEN}✓ Success: installation complete.${RESET}\n\n"
+success "installation complete."
