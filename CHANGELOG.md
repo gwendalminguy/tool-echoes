@@ -2,6 +2,30 @@
 
 This document tracks the history for notable changes to **Echoes**.
 
+## [0.2.0] - 2027-01-01
+
+Feature release adding shareable yearly Stories, French and English translations, and an uninstallation script.
+
+### Added
+
+- Stories through exportable images generated from yearly statistics:
+    - intro story (total minutes and total count)
+    - ranking stories (artists, titles, albums, genres)
+- Customizable stories settings:
+    - design (`Echo`, `Poster`, `Aurora`)
+    - color (`Indigo`, `Forest`, `Fuchsia`)
+    - font (`Bricolage Grotesque`, `Fraunces`, `Sofia Sans Condensed`)
+- Translation system with `English` and `French` languages available
+- `scripts/uninstall.sh` to uninstall Echoes
+
+### Changed
+
+- `install.sh` now checks that `crontab` is available
+
+### Fixed
+
+- Track durations are now rounded instead of truncated and no longer depend on the system locale
+
 ## [0.1.2] - 2026-12-09
 
 Maintenance release adding a test suite, reorganizing the project structure and making the installation more robust.
