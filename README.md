@@ -8,8 +8,8 @@ Echoes logs an entry in a history database for every song listened locally throu
 
 ## Status
 
-**v0.1.2** - Test Coverage & Organization Improvement \
-Includes a test suite covering Python modules and scripts, and a clearer organization.
+**v0.2.0** - Stories & Translation \
+Includes exportable stories and a dashboard available in English and French.
 
 ## Features
 
@@ -20,6 +20,8 @@ Echoes currently provides the following features:
 - **JSON Export**: statistics are saved as JSON files and refreshed regularly every day to stay up to date
 - **Dashboard**: a React application to browse the statistics with navigation between years, top lists and a chart of the listening over months and days
 - **Automation**: logging and export run automatically on a schedule once installed
+- **Stories**: yearly statistics can be turned into exportable images with customizable design, color and font
+- **Translation**: dashboard interface available in English and French
 
 ## Statistics
 
@@ -51,6 +53,7 @@ The project contains several files and directories, which are the following:
 | `data/exports/<year>.json` | The JSON files containing statistics for each year. |
 | [`scripts/install.sh`](scripts/install.sh) | The bash script setting automations to log entries and export statistics. |
 | [`scripts/run_tests.sh`](scripts/run_tests.sh) | The bash script running the test suite. |
+| [`scripts/uninstall.sh`](scripts/uninstall.sh) | The bash script removing automations. |
 | [`tests/`](tests/) | The test suite directory. |
 | [`web/`](web/) | The React dashboard application for statistics visualization. |
 | [`CHANGELOG.md`](CHANGELOG.md) | The markdown file listing the changes history of the project. |
@@ -152,6 +155,12 @@ $ ./core/extract.py [-y <year>]
 
 If desired, the script can be launched to extract statistics for any previous year (as long as the history database contains matching entries). The desired year can then be chosen by calling it as a command-line argument with **-y** or **--year**, followed by the year itself.
 </details>
+
+## Uninstallation
+
+```bash
+$ ./scripts/uninstall.sh
+```
 
 ## Limitations
 

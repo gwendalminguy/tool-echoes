@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 function NumberCard({ cardClass, name, dataCount, dataDuration }) {
+  const { t, i18n } = useTranslation();
+
   const [displayCountValue, setDisplayCountValue] = useState(0);
   const [displayDurationValue, setDisplayDurationValue] = useState(0);
 
@@ -56,7 +59,7 @@ function NumberCard({ cardClass, name, dataCount, dataDuration }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dataDuration]);
 
-  if (dataCount === null || dataDuration === null) return <div className={cardClass}>No Data</div>;
+  if (dataCount === null || dataDuration === null) return <div className={cardClass}>{t("general.no_data")}</div>;
 
   return (
     <div className={`${cardClass} flex flex-col justify-between divide-y divide-base-content/10`}>
@@ -66,20 +69,20 @@ function NumberCard({ cardClass, name, dataCount, dataDuration }) {
         {/* Count */}
         <div className="flex flex-col">
           <span className="text-sm uppercase font-semibold opacity-50 tracking-wide">
-            Titles
+            {t("dashboard.statistics.titles")}
           </span>
           <span className="text-4xl font-bold leading-tight">
-            {displayCountValue.toLocaleString("fr-FR")}
+            {displayCountValue.toLocaleString(i18n.language)}
           </span>
         </div>
 
         {/* Duration */}
         <div className="flex flex-col">
           <span className="text-sm uppercase font-semibold opacity-50 tracking-wide">
-            Minutes
+            {t("dashboard.statistics.minutes")}
           </span>
           <span className="text-4xl font-bold leading-tight">
-            {displayDurationValue.toLocaleString("fr-FR")}
+            {displayDurationValue.toLocaleString(i18n.language)}
           </span>
         </div>
       </div>

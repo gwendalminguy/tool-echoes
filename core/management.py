@@ -60,7 +60,7 @@ def get_listen() -> Song | None:
                 set albumName to get album of current track
                 set albumYear to get year of current track
                 set trackGenre to get genre of current track
-                set trackDuration to get duration of current track
+                set trackDuration to (get duration of current track) as integer
                 return trackName & "|||" & artistName & "|||" & albumName & "|||" & albumYear & "|||" & trackGenre & "|||" & trackDuration
             end if
         end tell
@@ -89,7 +89,7 @@ def get_listen() -> Song | None:
             "album": items[2],
             "year": int(items[3]),
             "genre": items[4],
-            "duration": int(items[5].split(",")[0]),
+            "duration": int(items[5]),
         }
     except ValueError:
         return None
