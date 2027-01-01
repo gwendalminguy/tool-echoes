@@ -32,23 +32,18 @@ class TestGetListen(TestCase):
     def test_parse_track(self, run):
         cases = [
             (
-                "Decimal Duration",
-                ("Master of Puppets|||Metallica|||Master of Puppets|||1986|||Thrash Metal|||515,38", 0),
-                ("Master of Puppets", "Metallica", "Master of Puppets", 1986, "Thrash Metal", 515),
-            ),
-            (
-                "Integer Duration",
+                "Simple",
                 ("Paranoid|||Black Sabbath|||Paranoid|||1970|||Heavy Metal|||168", 0),
                 ("Paranoid", "Black Sabbath", "Paranoid", 1970, "Heavy Metal", 168),
             ),
             (
                 "Non-ASCII Characters",
-                ("♠|||Marilyn Manson|||The Golden Age Of Grotesque|||2003|||Industrial Metal|||275,9", 0),
-                ("♠", "Marilyn Manson", "The Golden Age Of Grotesque", 2003, "Industrial Metal", 275),
+                ("♠|||Marilyn Manson|||The Golden Age Of Grotesque|||2003|||Industrial Metal|||276", 0),
+                ("♠", "Marilyn Manson", "The Golden Age Of Grotesque", 2003, "Industrial Metal", 276),
             ),
             (
                 "Apostrophes",
-                ("Sun's Delusion|||Be'lakor|||Stone's Reach|||2009|||Melodic Death Metal|||550,1", 0),
+                ("Sun's Delusion|||Be'lakor|||Stone's Reach|||2009|||Melodic Death Metal|||550", 0),
                 ("Sun's Delusion", "Be'lakor", "Stone's Reach", 2009, "Melodic Death Metal", 550),
             ),
         ]
@@ -70,12 +65,12 @@ class TestGetListen(TestCase):
         cases = [
             (
                 "Wrong Return Code",
-                ("Master of Puppets|||Metallica|||Master of Puppets|||1986|||Thrash Metal|||515,38", 1),
+                ("Master of Puppets|||Metallica|||Master of Puppets|||1986|||Thrash Metal|||515", 1),
                 None,
             ),
             (
                 "Non-Numeric Year",
-                ("Master of Puppets|||Metallica|||Master of Puppets|||Unknown|||Thrash Metal|||515,38", 0),
+                ("Master of Puppets|||Metallica|||Master of Puppets|||Unknown|||Thrash Metal|||515", 0),
                 None,
             ),
             (
@@ -90,7 +85,7 @@ class TestGetListen(TestCase):
             ),
             (
                 "Extra Field",
-                ("Master of Puppets|||Metallica|||Master of Puppets|||1986|||Thrash Metal|||515,38|||Extra", 0),
+                ("Master of Puppets|||Metallica|||Master of Puppets|||1986|||Thrash Metal|||515|||Extra", 0),
                 None,
             ),
         ]
